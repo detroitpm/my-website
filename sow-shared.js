@@ -323,6 +323,69 @@ function buildStandalonePrintPage(sow, mode) {
     "</style></head><body>" + buildPrintHtml(sow, mode) + "</body></html>";
 }
 
+
+// ---- Material price book (price-book.json) ----
+// A short list of the things we buy over and over (smoke detectors, blinds,
+// LVP...) with ONE unit each and a material price per unit, worked out from
+// Home Depot receipts. A line linked to a book item gets its material as
+// price x qty, so "12 blinds" and "3 blinds" price correctly instead of
+// matching whatever a past SOW happened to charge for "blinds".
+var NUM_WORDS = { one: 1, a: 1, an: 1, two: 2, both: 2, three: 3, four: 4, five: 5, six: 6, seven: 7,
+  eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12 };
+
+// Best-guess quantity from the line's own wording. Area/length units look for
+// "450 sq ft" / "12 ft"; count units look for "(5)", "x5", "7x", "~18",
+// "12 blinds", "five detectors". A count falls back to 1 - the qty box is
+// visible, so a wrong guess is one keystroke to fix. An area or length with
+// no number in the text comes back null: "1 sq ft of paint" would be a
+// silly price, so the line waits for someone to type the size instead.
+function guessQty(text, unit) {
+  var t = (text || "").toLowerCase();
+  var m;
+  if (unit === "sq ft" || unit === "floor sq ft") {
+    m = t.match(/([\d,]+(?:\.\d+)?)\s*(?:sq\.?\s*ft|sqft|sf\b|square f)/);
+    return m ? Number(m[1].replace(/,/g, "")) : null;
+  }
+  if (unit === "linear ft") {
+    m = t.match(/(\d+(?:\.\d+)?)\s*(?:linear\s*)?(?:ft|feet|foot|')/);
+    return m ? Number(m[1]) : null;
+  }
+  m = t.match(/\((?:x\s*)?(\d+)\s*x?\)|\bx\s*(\d+)\b|\b(\d+)\s*x\b|~\s*(\d+)|\b(\d+)\s*total/);
+  if (m) { for (var i = 1; i < m.length; i++) if (m[i]) return Number(m[i]); }
+  m = t.match(/\b(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|both)\b(?!\s*-?\s*(?:year|yr|yard|inch|in\b|ft|foot|feet|min|hour|bag|gal|amp|story|car))/);
+  if (m) {
+    var v = m[1];
+    var n = /^\d+$/.test(v) ? Number(v) : NUM_WORDS[v];
+    if (n && n < 100) return n;
+  }
+  return 1;
+}
+
+// items: price-book entries. Picks the entry whose longest keyword appears in
+// the text (so "smoke and CO detector" beats plain "smoke detector").
+// A line that fixes something already there ("tighten the faucet", "repair
+// the screen") isn't buying the item, so it never gets the item's price.
+var BOOK_REPAIR_RE = /^\s*(?:[a-z ]+,\s*)?(tighten|repair|fix|reinstall|reposition|extend|secure|adjust|reattach|re-attach|attach|clean|check|test|make|seal|snake|reset|recaulk|re-caulk|touch|stabilize|plug|turn|remove|put|connect|reconnect|hook|cut|diagnose)\b/;
+
+function bookMatch(text, items) {
+  var t = " " + (text || "").toLowerCase().replace(/\s+/g, " ") + " ";
+  if (BOOK_REPAIR_RE.test(t)) return null;
+  var best = null, bestLen = 0;
+  (items || []).forEach(function (it) {
+    if ((it.exclude || []).some(function (x) { return t.indexOf(x) !== -1; })) return;
+    (it.keywords || []).forEach(function (k) {
+      if (k.length > bestLen && t.indexOf(k) !== -1) { best = it; bestLen = k.length; }
+    });
+  });
+  if (!best) return null;
+  return { item: best, qty: guessQty(text, best.unit) };
+}
+
+function bookMaterial(price, qty) {
+  if (qty == null || qty === "") return null;
+  return Math.round(Number(price) * Number(qty) * 100) / 100;
+}
+
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {
     escapeHtml: escapeHtml,
@@ -336,6 +399,9 @@ if (typeof module !== "undefined" && module.exports) {
     matchTokens: matchTokens,
     matchScore: matchScore,
     bestRateMatch: bestRateMatch,
+    guessQty: guessQty,
+    bookMatch: bookMatch,
+    bookMaterial: bookMaterial,
     PRICE_MATCH_THRESHOLD: PRICE_MATCH_THRESHOLD,
     buildPrintHtml: buildPrintHtml,
     buildStandalonePrintPage: buildStandalonePrintPage,

@@ -374,7 +374,21 @@ Estimate the time honestly:
   person-days the punch list is. If the number doesn't match the size of the job
   you just looked at, individual estimates have drifted. Report this figure.
 
-#### Material: only when it's obvious
+#### Material: the price book comes first
+
+`price-book.json` (repo root) lists the things we buy over and over — smoke and
+CO detectors, blinds, screens, bulbs, GFCIs, knobs, LVP, paint and so on — each
+with one unit and a material price per unit taken from Home Depot receipts.
+When a line buys one of those, set `"book": "<exact name from price-book.json>"`
+and `"qty": <number>` and leave `material` at `null`; the builder fills
+material as price × qty. Get the count right: say it in the line too
+("Install blinds on the 1st floor (8)"), count windows/rooms from the photos,
+and for sq ft / linear ft items use the measurement from the captions. If the
+size isn't known, set `qty` to `null` so the builder asks for it — never guess
+an area. Lines that repair something already there (tighten, fix, adjust)
+get no `book`.
+
+#### Material: only when it's obvious (lines not in the price book)
 
 Set `material` **only where the part is unambiguous and cheap** — a blank cover,
 a toilet flapper, a light bulb, a handful of screws. Anchor those to the round
