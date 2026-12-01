@@ -129,6 +129,53 @@ function loadRatesCache() {
     .catch(function () { /* no rate data yet, or offline - fine, just no auto-fill */ });
 }
 
+// ---- Material price book (price-book.json, built from Home Depot receipts) ----
+var priceBook = [];
+var priceBookByName = {};
+
+function loadPriceBook() {
+  return fetch("/price-book.json", { cache: "no-cache" })
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      priceBook = data.items || [];
+      priceBookByName = {};
+      priceBook.forEach(function (b) { priceBookByName[b.name] = b; });
+    })
+    .catch(function () { /* no price book - lines just don't get a material auto-fill */ });
+}
+
+// Links a line with no material price yet to a price-book item and sets its
+// material to price x qty. Runs before the past-job match, so the receipt
+// price wins over whatever an old SOW happened to charge.
+function autofillFromPriceBook() {
+  var changed = false;
+  sow.sections.forEach(function (section) {
+    section.items.forEach(function (item) {
+      // Linked already (the build-sow skill sets book + qty) but not priced yet.
+      if (item.book && item.material == null && priceBookByName[item.book]) {
+        applyBookPrice(item);
+        if (item.material != null) changed = true;
+        return;
+      }
+      if (item.book || item.material != null) return;
+      var m = bookMatch(item.text, priceBook);
+      if (!m) return;
+      item.book = m.item.name;
+      item.qty = m.qty;
+      item.material = bookMaterial(m.item.price, m.qty);
+      changed = true;
+    });
+  });
+  return changed;
+}
+
+// Recompute material for a linked line after its item or qty changes.
+function applyBookPrice(item) {
+  var b = priceBookByName[item.book];
+  if (!b) return;
+  item.material = bookMaterial(b.price, item.qty);
+}
+
 // Fills any item that has no price yet from the closest equivalent job in the
 // rate table (see bestRateMatch in sow-shared.js for how "equivalent" is
 // decided, and why it errs on the side of filling nothing).
@@ -143,9 +190,21 @@ function loadRatesCache() {
 // priceBasis is kept even when the matched job has no usable price, so the
 // builder can still say "you've done this before, here's what you called it".
 function autofillAllFromRates() {
-  var changed = false;
+  var changed = autofillFromPriceBook();
   sow.sections.forEach(function (section) {
     section.items.forEach(function (item) {
+      // A price-book line already has its material; it can still borrow the
+      // labor from a past job, but never that job's material.
+      if (item.book && item.labor == null) {
+        var bm = bestRateMatch(item.text, ratesList);
+        if (bm && bm.labor != null) {
+          item.labor = bm.labor;
+          item.priceSource = "matched";
+          item.priceBasis = bm.rate.taskText;
+          changed = true;
+        }
+        return;
+      }
       if (item.labor != null || item.material != null) return;
       if (!(item.text || "").trim()) return;
       var match = bestRateMatch(item.text, ratesList);
@@ -267,7 +326,7 @@ function renderBuilder() {
         : '';
       row.innerHTML =
         '<div class="c-room-blank"></div>' +
-        '<div class="c-desc"><div class="desc-main"><textarea rows="1" class="item-text" data-s="' + sIdx + '" data-i="' + iIdx + '">' + escapeHtml(item.text) + '</textarea>' + photoLinkHtml + '</div>' + basisHtml + '</div>' +
+        '<div class="c-desc"><div class="desc-main"><textarea rows="1" class="item-text" data-s="' + sIdx + '" data-i="' + iIdx + '">' + escapeHtml(item.text) + '</textarea>' + photoLinkHtml + '</div>' + basisHtml + bookLineHtml(item, sIdx, iIdx) + '</div>' +
         '<div class="c-contractor"><select class="contractor-select" data-s="' + sIdx + '" data-i="' + iIdx + '">' + contractorOptionsHtml(item.contractor || "") + '</select></div>' +
         '<div class="c-labor"><input type="number" class="price' + unconfirmedCls + '" data-s="' + sIdx + '" data-i="' + iIdx + '" data-field="labor" value="' + (item.labor != null ? item.labor : "") + '" placeholder="0"></div>' +
         '<div class="c-material"><input type="number" class="price' + unconfirmedCls + '" data-s="' + sIdx + '" data-i="' + iIdx + '" data-field="material" value="' + (item.material != null ? item.material : "") + '" placeholder="0"></div>' +
@@ -301,6 +360,36 @@ function renderBuilder() {
   attachBuilderListeners();
   document.querySelectorAll(".item-text").forEach(autoGrow);
   pushStateToUrl();
+}
+
+// The "price book" row under a line's text: which receipt-priced item it
+// buys, how many, and what that comes to. Screen only.
+function bookLineHtml(item, sIdx, iIdx) {
+  if (!priceBook.length) return "";
+  var b = priceBookByName[item.book];
+  var opts = '<option value="">Price book&hellip;</option>' + priceBook.map(function (p) {
+    return '<option value="' + escapeHtml(p.name) + '"' + (p.name === item.book ? " selected" : "") + '>' +
+      escapeHtml(p.name) + ' &mdash; $' + p.price + '/' + escapeHtml(p.unit) + '</option>';
+  }).join("");
+  var html = '<div class="book-line no-print' + (b ? " linked" : "") + '">' +
+    '<select class="book-select" data-s="' + sIdx + '" data-i="' + iIdx + '">' + opts + '</select>';
+  if (b) {
+    html += ' <span class="book-times">&times;</span> <input type="number" min="0" step="any" class="book-qty" data-s="' + sIdx + '" data-i="' + iIdx + '" value="' + (item.qty != null ? item.qty : "") + '" placeholder="' + (b.unit.indexOf("ft") !== -1 ? "how many?" : "1") + '">' +
+      ' <span class="book-unit">' + escapeHtml(b.unit) + '</span>' +
+      ' <span class="book-total">' + (item.qty != null && item.qty !== "" ? "= " + currency(bookMaterial(b.price, item.qty)) + " material" : "type the " + escapeHtml(b.unit) + " to price it") + '</span>';
+  }
+  return html + "</div>";
+}
+
+// Totals and room subtotal refresh without a full re-render, so typing in a
+// box doesn't lose focus.
+function refreshTotalsDisplay(s) {
+  var totals = computeTotals(sow);
+  document.getElementById("contractorTotalOverrideInput").placeholder = String(totals.contractorTotal);
+  updateContractorVariance(totals.contractorTotal);
+  document.getElementById("ownerTotalDisplay").textContent = currency(totals.ownerTotal);
+  var subtotalEl = document.querySelector('.room-subtotal[data-s="' + s + '"]');
+  if (subtotalEl) subtotalEl.textContent = currency(computeRoomSubtotal(sow.sections[s]));
 }
 
 // Shows how far the manual override is from the computed (line-item-sum)
@@ -425,6 +514,13 @@ function attachBuilderListeners() {
       var s = e.target.dataset.s, i = e.target.dataset.i, f = e.target.dataset.field;
       var editedItem = sow.sections[s].items[i];
       editedItem[f] = e.target.value === "" ? null : Number(e.target.value);
+      // Typing a material price by hand beats the price book for this line.
+      if (f === "material" && editedItem.book) {
+        delete editedItem.book;
+        delete editedItem.qty;
+        var bl = e.target.closest(".item-row").querySelector(".book-line");
+        if (bl) { bl.classList.remove("linked"); bl.querySelector(".book-select").value = ""; bl.querySelectorAll(".book-times,.book-qty,.book-unit,.book-total").forEach(function (x) { x.remove(); }); }
+      }
       // Typing over a guess is how you accept it - it stops being a guess.
       if (isUnconfirmed(editedItem)) {
         confirmPrice(editedItem);
@@ -458,6 +554,38 @@ function attachBuilderListeners() {
       }).then(function () {
         ratesCache[normalizeKey(text)] = { labor: item.labor, material: item.material };
       }).catch(function () { /* background save - fine to silently drop */ });
+    };
+  });
+
+  document.querySelectorAll(".book-select").forEach(function (el) {
+    el.onchange = function (e) {
+      var item = sow.sections[e.target.dataset.s].items[e.target.dataset.i];
+      if (!e.target.value) {
+        delete item.book;
+        delete item.qty;
+      } else {
+        item.book = e.target.value;
+        if (item.qty == null) item.qty = guessQty(item.text, priceBookByName[item.book].unit);
+        applyBookPrice(item);
+      }
+      renderBuilder();
+    };
+  });
+
+  document.querySelectorAll(".book-qty").forEach(function (el) {
+    el.oninput = function (e) {
+      var s = e.target.dataset.s, i = e.target.dataset.i;
+      var item = sow.sections[s].items[i];
+      item.qty = e.target.value === "" ? null : Number(e.target.value);
+      applyBookPrice(item);
+      var row = e.target.closest(".item-row");
+      var matInput = row.querySelector('input.price[data-field="material"]');
+      if (matInput) matInput.value = item.material != null ? item.material : "";
+      var totalEl = row.querySelector(".book-total");
+      var b = priceBookByName[item.book];
+      if (totalEl && b) totalEl.innerHTML = item.qty != null ? "= " + currency(item.material) + " material" : "type the " + escapeHtml(b.unit) + " to price it";
+      refreshTotalsDisplay(s);
+      pushStateToUrl();
     };
   });
 
@@ -707,6 +835,7 @@ document.getElementById("uploadSowInput").onchange = function (e) {
             // rate table as real history (see isUnconfirmed).
             if (it.priceSource === "suggested" || it.priceSource === "matched") item.priceSource = it.priceSource;
             if (it.priceBasis) item.priceBasis = it.priceBasis;
+            if (it.book) { item.book = it.book; item.qty = it.qty != null ? Number(it.qty) : null; }
             return item;
           })
         };
@@ -859,7 +988,8 @@ document.getElementById("sendCCBtn").onclick = function () {
 
 renderBuilder();
 refreshSowList();
-loadRatesCache().then(function () {
-  if (autofillAllFromRates()) renderBuilder();
+Promise.all([loadRatesCache(), loadPriceBook()]).then(function () {
+  autofillAllFromRates();
+  renderBuilder();
 });
 loadContractorsCache().then(function () { renderBuilder(); });

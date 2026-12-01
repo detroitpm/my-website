@@ -109,6 +109,12 @@
     border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;}
   .item-row .price-basis .accept-price:hover{background:var(--gold);}
   .item-row .photo-link:hover{opacity:1;}
+  /* Price-book row: which receipt-priced item this line buys, and how many. */
+  .item-row .book-line{display:flex;align-items:center;flex-wrap:wrap;gap:4px;font-size:11.5px;color:var(--muted);}
+  .item-row .book-line select.book-select{max-width:220px;border:1px solid #ddd;background:#fff;font-size:11.5px;padding:1px 3px;color:var(--muted);font-family:var(--sans);}
+  .item-row .book-line.linked select.book-select{color:var(--ink);border-color:#bbb;}
+  .item-row .book-line input.book-qty{width:64px;border:1px solid #bbb;padding:1px 4px;font-size:12px;text-align:right;font-family:var(--sans);}
+  .item-row .book-line .book-total{color:var(--ink);}
   .item-row .c-contractor{flex:0 0 130px;border-left:1px solid #ddd;padding:6px;display:flex;align-items:center;}
   .item-row select.contractor-select{width:100%;border:1px solid #ccc;padding:5px 6px;font-size:12.5px;font-family:var(--sans);background:#fff;}
   .item-row .c-labor,.item-row .c-material{flex:0 0 90px;border-left:1px solid #ddd;padding:6px;display:flex;align-items:center;}

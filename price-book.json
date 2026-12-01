@@ -1,0 +1,483 @@
+{
+ "updated": "2026-12-01",
+ "items": [
+  {
+   "name": "Smoke detector, 10-yr sealed",
+   "unit": "each",
+   "price": 28.0,
+   "source": "Home Depot receipts",
+   "keywords": [
+    "smoke detector",
+    "smoke alarm"
+   ]
+  },
+  {
+   "name": "Smoke + CO combo detector",
+   "unit": "each",
+   "price": 38.0,
+   "source": "Home Depot receipts",
+   "keywords": [
+    "smoke and co",
+    "smoke + co",
+    "smoke/co",
+    "combination smoke",
+    "smoke and carbon",
+    "co detector and",
+    "co and smoke",
+    "smoke and a co",
+    "smoke detector and a co",
+    "smoke detector and co",
+    "smoke and carbon monoxide"
+   ]
+  },
+  {
+   "name": "Hardwired smoke/CO detector",
+   "unit": "each",
+   "price": 38.0,
+   "source": "Home Depot receipts",
+   "keywords": [
+    "hardwired smoke",
+    "hardwired detector"
+   ]
+  },
+  {
+   "name": "CO detector",
+   "unit": "each",
+   "price": 25.0,
+   "source": "Home Depot receipts",
+   "keywords": [
+    "co detector",
+    "carbon monoxide"
+   ]
+  },
+  {
+   "name": "Blinds (vinyl mini)",
+   "unit": "window",
+   "price": 10.0,
+   "source": "Home Depot receipts",
+   "keywords": [
+    "blind"
+   ]
+  },
+  {
+   "name": "Window screen (rebuild)",
+   "unit": "window",
+   "price": 18.0,
+   "source": "Home Depot receipts",
+   "keywords": [
+    "screen"
+   ]
+  },
+  {
+   "name": "Light bulb",
+   "unit": "bulb",
+   "price": 2.5,
+   "source": "Home Depot receipts",
+   "keywords": [
+    "bulb"
+   ]
+  },
+  {
+   "name": "Light fixture (flush mount)",
+   "unit": "fixture",
+   "price": 25.0,
+   "source": "Home Depot receipts",
+   "keywords": [
+    "light fixture",
+    "ceiling light"
+   ],
+   "exclude": [
+    "bulb"
+   ]
+  },
+  {
+   "name": "Outlet/switch cover plate",
+   "unit": "each",
+   "price": 1.0,
+   "source": "Home Depot receipts",
+   "keywords": [
+    "cover plate",
+    "outlet cover",
+    "switch plate",
+    "receptacle cover"
+   ]
+  },
+  {
+   "name": "Outlet (standard)",
+   "unit": "each",
+   "price": 1.5,
+   "source": "Home Depot receipts",
+   "keywords": [
+    "replace outlet",
+    "replace the outlet",
+    "new outlet"
+   ]
+  },
+  {
+   "name": "GFCI outlet",
+   "unit": "each",
+   "price": 14.0,
+   "source": "Home Depot receipts",
+   "keywords": [
+    "gfci"
+   ]
+  },
+  {
+   "name": "Interior door knob (passage/privacy)",
+   "unit": "door",
+   "price": 13.0,
+   "source": "Home Depot receipts",
+   "keywords": [
+    "door knob",
+    "doorknob",
+    "door handle",
+    "knob"
+   ],
+   "exclude": [
+    "cabinet"
+   ]
+  },
+  {
+   "name": "Entry knob + deadbolt set",
+   "unit": "door",
+   "price": 40.0,
+   "source": "Home Depot receipts",
+   "keywords": [
+    "deadbolt",
+    "change lock",
+    "change the lock",
+    "rekey"
+   ],
+   "exclude": [
+    "pre-hung",
+    "prehung"
+   ]
+  },
+  {
+   "name": "Interior door slab",
+   "unit": "each",
+   "price": 65.0,
+   "source": "Home Depot receipts",
+   "keywords": [
+    "interior door",
+    "door slab",
+    "replace the door",
+    "replace the bedroom door",
+    "replace the closet door",
+    "replace the bathroom door",
+    "new door"
+   ],
+   "exclude": [
+    "knob",
+    "handle",
+    "board",
+    "exterior",
+    "storm",
+    "screen"
+   ]
+  },
+  {
+   "name": "Storm door",
+   "unit": "each",
+   "price": 154.0,
+   "source": "Home Depot receipts",
+   "keywords": [
+    "storm door"
+   ]
+  },
+  {
+   "name": "Downspout extension",
+   "unit": "each",
+   "price": 9.0,
+   "source": "Home Depot receipts",
+   "keywords": [
+    "downspout extension",
+    "downspout extention",
+    "downspout extender"
+   ]
+  },
+  {
+   "name": "Downspout (10 ft section)",
+   "unit": "each",
+   "price": 18.0,
+   "source": "Home Depot receipts",
+   "keywords": [
+    "install downspout",
+    "install a downspout",
+    "new downspout"
+   ]
+  },
+  {
+   "name": "Floor drain cover",
+   "unit": "each",
+   "price": 7.0,
+   "source": "Home Depot receipts",
+   "keywords": [
+    "drain cover",
+    "floor drain"
+   ]
+  },
+  {
+   "name": "Handrail (wood)",
+   "unit": "linear ft",
+   "price": 4.0,
+   "source": "Home Depot receipts",
+   "keywords": [
+    "handrail",
+    "hand rail"
+   ]
+  },
+  {
+   "name": "Mailbox (wall mount)",
+   "unit": "each",
+   "price": 15.0,
+   "source": "Home Depot receipts",
+   "keywords": [
+    "mailbox"
+   ]
+  },
+  {
+   "name": "Furnace filter",
+   "unit": "each",
+   "price": 6.0,
+   "source": "Home Depot receipts",
+   "keywords": [
+    "furnace filter",
+    "filter on the furnace"
+   ]
+  },
+  {
+   "name": "Water heater 40 gal (gas)",
+   "unit": "each",
+   "price": 660.0,
+   "source": "Home Depot receipts",
+   "keywords": [
+    "hot water tank",
+    "water heater",
+    " hwt "
+   ],
+   "exclude": [
+    "valve",
+    "discharge",
+    "pipe",
+    "strap",
+    "paint",
+    "mortar",
+    "exhaust",
+    "labor only"
+   ]
+  },
+  {
+   "name": "Toilet (with wax ring)",
+   "unit": "each",
+   "price": 110.0,
+   "source": "Home Depot receipts",
+   "keywords": [
+    "new toilet",
+    "replace the toilet",
+    "replace toilet",
+    "install toilet",
+    "install a toilet"
+   ]
+  },
+  {
+   "name": "Toilet repair part (flapper/fill valve/wax)",
+   "unit": "each",
+   "price": 10.0,
+   "source": "Home Depot receipts",
+   "keywords": [
+    "flapper",
+    "fill valve",
+    "wax ring",
+    "toilet running",
+    "toilet flush"
+   ]
+  },
+  {
+   "name": "Toilet seat",
+   "unit": "each",
+   "price": 9.0,
+   "source": "Home Depot receipts",
+   "keywords": [
+    "toilet seat"
+   ]
+  },
+  {
+   "name": "Kitchen faucet",
+   "unit": "each",
+   "price": 76.0,
+   "source": "Home Depot receipts",
+   "keywords": [
+    "kitchen faucet"
+   ]
+  },
+  {
+   "name": "Bathroom faucet",
+   "unit": "each",
+   "price": 35.0,
+   "source": "Home Depot receipts",
+   "keywords": [
+    "bathroom faucet",
+    "vanity faucet",
+    "sink faucet"
+   ]
+  },
+  {
+   "name": "Tub/shower faucet",
+   "unit": "each",
+   "price": 109.0,
+   "source": "Home Depot receipts",
+   "keywords": [
+    "shower faucet",
+    "tub faucet",
+    "tub/shower valve"
+   ]
+  },
+  {
+   "name": "Tub refinish kit (DIY spray)",
+   "unit": "tub",
+   "price": 50.0,
+   "source": "Home Depot receipts",
+   "keywords": []
+  },
+  {
+   "name": "Caulk",
+   "unit": "tube",
+   "price": 6.0,
+   "source": "Home Depot receipts",
+   "keywords": [
+    "caulk"
+   ]
+  },
+  {
+   "name": "Plexiglass / polycarbonate",
+   "unit": "sq ft",
+   "price": 6.0,
+   "source": "Home Depot receipts",
+   "keywords": [
+    "plexiglass",
+    "plexi",
+    "polycarbonate",
+    "lexan"
+   ]
+  },
+  {
+   "name": "Interior paint (whole unit)",
+   "unit": "floor sq ft",
+   "price": 0.25,
+   "source": "Receipts + your past SOWs",
+   "keywords": [
+    "paint unit",
+    "paint the entire",
+    "paint the whole",
+    "paint entire",
+    "paint whole",
+    "paint house"
+   ]
+  },
+  {
+   "name": "LVP flooring",
+   "unit": "sq ft",
+   "price": 2.6,
+   "source": "Home Depot receipts",
+   "keywords": [
+    "lvp",
+    "vinyl plank",
+    "new flooring",
+    "install flooring"
+   ]
+  },
+  {
+   "name": "Carpet",
+   "unit": "sq ft",
+   "price": 0.65,
+   "source": "Home Depot receipts",
+   "keywords": [
+    "replace carpet",
+    "replace the carpet",
+    "new carpet",
+    "install carpet"
+   ]
+  },
+  {
+   "name": "Self-leveler (50 lb)",
+   "unit": "bag",
+   "price": 34.0,
+   "source": "Home Depot receipts",
+   "keywords": [
+    "self level",
+    "self-level",
+    "leveler"
+   ]
+  },
+  {
+   "name": "Contractor bags",
+   "unit": "bag",
+   "price": 0.8,
+   "source": "Home Depot receipts",
+   "keywords": []
+  },
+  {
+   "name": "Baseboard heater",
+   "unit": "each",
+   "price": 52.0,
+   "source": "Home Depot receipts",
+   "keywords": [
+    "baseboard heater"
+   ]
+  },
+  {
+   "name": "Bathroom vanity (25 in.)",
+   "unit": "each",
+   "price": 159.0,
+   "source": "Home Depot receipts",
+   "keywords": [
+    "new vanity",
+    "replace vanity",
+    "replace the vanity",
+    "install vanity",
+    "install a vanity"
+   ]
+  },
+  {
+   "name": "Furnace (used)",
+   "unit": "each",
+   "price": 950.0,
+   "source": "Your past SOWs",
+   "keywords": [
+    "install furnace",
+    "install a furnace",
+    "used furnace",
+    "install the furnace",
+    "install the missing furnace"
+   ],
+   "exclude": [
+    "filter",
+    "wire",
+    "mortar",
+    "exhaust",
+    "labor only",
+    "duct"
+   ]
+  },
+  {
+   "name": "Stove",
+   "unit": "each",
+   "price": 300.0,
+   "source": "Your past SOWs",
+   "keywords": [
+    "stove"
+   ]
+  },
+  {
+   "name": "Fridge",
+   "unit": "each",
+   "price": 300.0,
+   "source": "Your past SOWs",
+   "keywords": [
+    "fridge",
+    "refrigerator"
+   ]
+  }
+ ]
+}
