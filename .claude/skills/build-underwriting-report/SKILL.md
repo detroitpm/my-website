@@ -121,7 +121,7 @@ Put this exact text in `legalDisclosures` (paragraphs separated by blank lines).
 
 `mediaListLinks` is a plain list of `{ "label": "...", "url": "..." }`:
 - One row per video: label it by what it covers (`"Video — exterior & lower unit"`, `"Video of upper unit"`), URL = the project media link (there's no stable per-video permalink).
-- One row for the CompanyCam project itself: `{ "label": "All photos (CompanyCam project)", "url": "https://app.companycam.com/projects/{id}" }`.
+- One row for the CompanyCam project itself, using the project's public **timeline** link (its `public_url`) with `?include_description=true` on the end so the captions show, same as build-sow: `{ "label": "All photos (CompanyCam project)", "url": "https://app.companycam.com/timeline/{slug}?include_description=true" }`. It opens without a login.
 - Add a row for any other distinct media grouping worth calling out.
 
 ## Property management notes (Section 6)
@@ -177,7 +177,7 @@ When the user has reviewed the artifact and asks to send it to the website, firs
   ],
   "mediaListLinks": [
     { "label": "Video — exterior & lower unit", "url": "https://app.companycam.com/projects/113248280" },
-    { "label": "All photos (CompanyCam project)", "url": "https://app.companycam.com/projects/113248280" }
+    { "label": "All photos (CompanyCam project)", "url": "https://app.companycam.com/timeline/AbCdEf123?include_description=true" }
   ],
   "pmNotes": ""
 }
