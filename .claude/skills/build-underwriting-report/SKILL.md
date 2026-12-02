@@ -73,14 +73,11 @@ Every line item gets exactly one flag. When unsure between red and yellow, defau
 
 ### `photoUrl`
 
-Set it **only when one specific photo clearly shows that exact issue** — then use that photo's own `photo_url` permalink (from `list_project_photos` / `get_photo`), which becomes a clickable link on the printed report.
+**Attach a photo to every line that has one.** The PM shoots a photo for almost every item, and the caption usually maps one-to-one to a line item. For each line, find the photo whose caption (or, for uncaptioned shots, whose content) is about that item, and use that photo's own `photo_url` permalink (from `list_project_photos` / `get_photo`). It becomes a clickable link on the printed report. This includes routine items: a stove, a cabinet, a door latch or a screen all get their photo. Expect most lines to have one.
 
-**Omit it** for everything else:
+Omit it only when there truly is no matching photo:
 - a video-derived line with no matching photo → omit (do **not** fall back to the project URL)
-- a generic turn item ("touch up the paint", "tighten the cover plate") where a photo adds nothing → omit
-- when you'd be reusing a photo you already attached to another line, or attaching a loosely-related shot just to have one → omit
-
-A line with no `photoUrl` is normal and fine. Better no link than a link to the project or a repeated/irrelevant picture.
+- don't attach a photo of a different issue just to fill the field
 
 ## Context photos (Section 3)
 
@@ -139,7 +136,7 @@ Build a Claude artifact the same spirit as `build-sow`'s: load `artifact-design`
 - Centered header band, property address + "Pre-Purchase Underwriting Report".
 - Red-theme palette consistent with the SOW artifacts (`#E1432A` header, `#B23A2E` room bands), black borders, white rows.
 - One editable row per line item: an editable **flag pill** (red / yellow / optional — color-coded) and the editable line-item text.
-- **Thumbnails: only where a photo actually shows the issue.** Attach one to the red flags and to any line where the photo is genuinely useful to verify (a distinctive deficiency — a separating door, a corroded pipe, an open panel). **Leave the thumbnail off** generic turn items (paint touch-ups, tightening a cover plate, plugging in an appliance) and any video-derived line with no matching photo. **Never** repeat the same photo down several rows or drop in a loosely-related shot just to fill the cell — an empty cell is correct. In practice most lines have no thumbnail.
+- **Thumbnails: on every line that has a matching photo** (the same photo as its `photoUrl`), routine items included. Leave the cell empty only for video-derived lines with no matching photo. Don't drop in a shot of a different issue just to fill the cell.
 - Keep the images small: pull thumbnails at roughly `d=320x320` and context photos at roughly `d=700x700`, and inline them as base64. Dozens of large data-URI images make the artifact's editable fields lag.
 - Room/unit section headings.
 - A **context-photos** block per room showing the ≤3 chosen shots with captions.
@@ -189,7 +186,7 @@ Rules:
 - `labor` and `material` are always `null` — a human prices it on the website.
 - `bufferPct` defaults to `20` unless the user says otherwise.
 - Keep `contextPhotos` to ≤3 per room/unit. `url` is an image URI.
-- `photoUrl` on a line item: include it only when one specific photo shows that exact issue (its `photo_url` permalink). Omit it otherwise — no project-URL fallback, no reused or loosely-related photo. Most lines will have no `photoUrl`.
+- `photoUrl` on a line item: include it on every line that has a matching photo (its `photo_url` permalink), routine items included. Omit it only when no photo matches — no project-URL fallback, no photo of a different issue. Most lines will have a `photoUrl`.
 - Room/unit order and text match the final (possibly user-edited) artifact state.
 
 ### Deliver it — post it straight to the builder
