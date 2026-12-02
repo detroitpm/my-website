@@ -30,6 +30,8 @@ Follow `build-sow` steps 1–3a for pulling and reading the source — they appl
 4. **Videos + transcripts** — `list_project_videos`, then `get_video` with `include='transcript'` for each. A narrated walkthrough is usually the richest source. Place each video in walkthrough order by `captured_at`. Segment the transcript by the rooms/units the narrator moves through. Fix obvious speech-to-text errors ("GSA outlet" → "GFCI outlet").
 5. **Caption wins on conflict** with a photo; use the photo to fill in detail and catch captions that are clearly about something else.
 6. **Dedupe** transcript-derived items against caption-derived ones — one clean line per real-world issue, not one per source.
+7. **The video adds line items.** Anything the narrator calls out that no photo caption covers (exterior, garage, roof, yard, things said in passing) becomes its own line, in walkthrough order. Don't drop it for lack of a photo.
+8. **Caption the uncaptioned photos in CompanyCam** — follow `build-sow` step 8 ("Write video-derived captions back onto uncaptioned photos") exactly: automatically, without asking, only on photos with no caption, only where the video (or the matching line item) clearly covers what's in frame, plain verb-first text. Do it on the first pass, alongside the artifact, then attach those newly captioned photos to their line items. Report in the chat reply which photos got captions and which you left blank.
 
 ### The basement is mandatory — open every basement photo at full resolution
 
@@ -73,14 +75,11 @@ Every line item gets exactly one flag. When unsure between red and yellow, defau
 
 ### `photoUrl`
 
-Set it **only when one specific photo clearly shows that exact issue** — then use that photo's own `photo_url` permalink (from `list_project_photos` / `get_photo`), which becomes a clickable link on the printed report.
+**Attach a photo to every line that has one.** The PM shoots a photo for almost every item, and the caption usually maps one-to-one to a line item. For each line, find the photo whose caption (or, for uncaptioned shots, whose content) is about that item, and use that photo's own `photo_url` permalink (from `list_project_photos` / `get_photo`). It becomes a clickable link on the printed report. This includes routine items: a stove, a cabinet, a door latch or a screen all get their photo. Expect most lines to have one.
 
-**Omit it** for everything else:
+Omit it only when there truly is no matching photo:
 - a video-derived line with no matching photo → omit (do **not** fall back to the project URL)
-- a generic turn item ("touch up the paint", "tighten the cover plate") where a photo adds nothing → omit
-- when you'd be reusing a photo you already attached to another line, or attaching a loosely-related shot just to have one → omit
-
-A line with no `photoUrl` is normal and fine. Better no link than a link to the project or a repeated/irrelevant picture.
+- don't attach a photo of a different issue just to fill the field
 
 ## Context photos (Section 3)
 
@@ -122,7 +121,7 @@ Put this exact text in `legalDisclosures` (paragraphs separated by blank lines).
 
 `mediaListLinks` is a plain list of `{ "label": "...", "url": "..." }`:
 - One row per video: label it by what it covers (`"Video — exterior & lower unit"`, `"Video of upper unit"`), URL = the project media link (there's no stable per-video permalink).
-- One row for the CompanyCam project itself: `{ "label": "All photos (CompanyCam project)", "url": "https://app.companycam.com/projects/{id}" }`.
+- One row for the CompanyCam project itself, using the project's public **timeline** link (its `public_url`) with `?include_description=true` on the end so the captions show, same as build-sow: `{ "label": "All photos (CompanyCam project)", "url": "https://app.companycam.com/timeline/{slug}?include_description=true" }`. It opens without a login.
 - Add a row for any other distinct media grouping worth calling out.
 
 ## Property management notes (Section 6)
@@ -139,7 +138,7 @@ Build a Claude artifact the same spirit as `build-sow`'s: load `artifact-design`
 - Centered header band, property address + "Pre-Purchase Underwriting Report".
 - Red-theme palette consistent with the SOW artifacts (`#E1432A` header, `#B23A2E` room bands), black borders, white rows.
 - One editable row per line item: an editable **flag pill** (red / yellow / optional — color-coded) and the editable line-item text.
-- **Thumbnails: only where a photo actually shows the issue.** Attach one to the red flags and to any line where the photo is genuinely useful to verify (a distinctive deficiency — a separating door, a corroded pipe, an open panel). **Leave the thumbnail off** generic turn items (paint touch-ups, tightening a cover plate, plugging in an appliance) and any video-derived line with no matching photo. **Never** repeat the same photo down several rows or drop in a loosely-related shot just to fill the cell — an empty cell is correct. In practice most lines have no thumbnail.
+- **Thumbnails: on every line that has a matching photo** (the same photo as its `photoUrl`), routine items included. Leave the cell empty only for video-derived lines with no matching photo. Don't drop in a shot of a different issue just to fill the cell.
 - Keep the images small: pull thumbnails at roughly `d=320x320` and context photos at roughly `d=700x700`, and inline them as base64. Dozens of large data-URI images make the artifact's editable fields lag.
 - Room/unit section headings.
 - A **context-photos** block per room showing the ≤3 chosen shots with captions.
@@ -178,7 +177,7 @@ When the user has reviewed the artifact and asks to send it to the website, firs
   ],
   "mediaListLinks": [
     { "label": "Video — exterior & lower unit", "url": "https://app.companycam.com/projects/113248280" },
-    { "label": "All photos (CompanyCam project)", "url": "https://app.companycam.com/projects/113248280" }
+    { "label": "All photos (CompanyCam project)", "url": "https://app.companycam.com/timeline/AbCdEf123?include_description=true" }
   ],
   "pmNotes": ""
 }
@@ -189,7 +188,7 @@ Rules:
 - `labor` and `material` are always `null` — a human prices it on the website.
 - `bufferPct` defaults to `20` unless the user says otherwise.
 - Keep `contextPhotos` to ≤3 per room/unit. `url` is an image URI.
-- `photoUrl` on a line item: include it only when one specific photo shows that exact issue (its `photo_url` permalink). Omit it otherwise — no project-URL fallback, no reused or loosely-related photo. Most lines will have no `photoUrl`.
+- `photoUrl` on a line item: include it on every line that has a matching photo (its `photo_url` permalink), routine items included. Omit it only when no photo matches — no project-URL fallback, no photo of a different issue. Most lines will have a `photoUrl`.
 - Room/unit order and text match the final (possibly user-edited) artifact state.
 
 ### Deliver it — post it straight to the builder
