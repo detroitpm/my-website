@@ -262,7 +262,7 @@ function buildPrintHtml(sow, mode, contractorFilter) {
     html += '<tr class="pv-footer-row"><td class="pv-c-room">Questions</td><td class="pv-c-desc">Call the maintenance line: ' + escapeHtml(MAINTENANCE_PHONE) + "</td></tr>";
   }
 
-  html += '<tr class="pv-footer-row"><td class="pv-c-room">Pictures / Videos</td><td class="pv-c-desc">' + escapeHtml(sow.mediaLink || "none") + "</td></tr>";
+  html += '<tr class="pv-footer-row"><td class="pv-c-room">Pictures / Videos</td><td class="pv-c-desc">' + escapeHtml(withTimelineCaptions(sow.mediaLink) || "none") + "</td></tr>";
   html += "</tbody></table>";
 
   if (mode === "contractor") {
@@ -323,6 +323,15 @@ function buildStandalonePrintPage(sow, mode) {
     "</style></head><body>" + buildPrintHtml(sow, mode) + "</body></html>";
 }
 
+
+// A CompanyCam timeline link only shows the photo captions to people without
+// a login when it ends in include_description=true, so every timeline link
+// gets that added. Other links (project links, Drive, etc.) pass through.
+function withTimelineCaptions(url) {
+  url = (url || "").trim();
+  if (!/companycam\.com\/timeline\//.test(url) || /[?&]include_description=/.test(url)) return url;
+  return url + (url.indexOf("?") === -1 ? "?" : "&") + "include_description=true";
+}
 
 // ---- Material price book (price-book.json) ----
 // A short list of the things we buy over and over (smoke detectors, blinds,

@@ -345,8 +345,9 @@ function renderBuilder() {
 
 
   var mediaDisplay = document.getElementById("mediaDisplay");
-  mediaDisplay.innerHTML = sow.mediaLink
-    ? '<a href="' + escapeHtml(sow.mediaLink) + '" target="_blank" rel="noopener">' + escapeHtml(sow.mediaLink) + "</a>"
+  var shownLink = withTimelineCaptions(sow.mediaLink);
+  mediaDisplay.innerHTML = shownLink
+    ? '<a href="' + escapeHtml(shownLink) + '" target="_blank" rel="noopener">' + escapeHtml(shownLink) + "</a>"
     : '<span style="color:#999;">none yet</span>';
 
   var totals = computeTotals(sow);
@@ -479,6 +480,7 @@ function attachBuilderListeners() {
   document.getElementById("typeInput").oninput = function (e) { sow.typeOfWork = e.target.value; pushStateToUrl(); };
   document.getElementById("bufferInput").oninput = function (e) { sow.bufferPct = e.target.value === "" ? 0 : Number(e.target.value); renderBuilder(); };
   document.getElementById("mediaInput").oninput = function (e) { sow.mediaLink = e.target.value; renderBuilder(); };
+document.getElementById("mediaInput").onchange = function (e) { sow.mediaLink = withTimelineCaptions(e.target.value); renderBuilder(); };
   document.getElementById("keyLocationInput").oninput = function (e) { sow.keyLocation = e.target.value; pushStateToUrl(); };
   document.getElementById("showKeyLocationInput").onchange = function (e) { sow.showKeyLocation = e.target.checked; pushStateToUrl(); };
   document.getElementById("showItemizedPricingInput").onchange = function (e) { sow.showItemizedPricing = e.target.checked; pushStateToUrl(); };
@@ -742,6 +744,7 @@ document.getElementById("saveSowBtn").onclick = function () {
   status.textContent = "Saving...";
   status.className = "sendstatus";
 
+  sow.mediaLink = withTimelineCaptions(sow.mediaLink);
   fetch("/.netlify/functions/sow-save", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -920,6 +923,7 @@ document.getElementById("copyLinkBtn").onclick = function () {
   btn.disabled = true;
   btn.textContent = "Saving...";
 
+  sow.mediaLink = withTimelineCaptions(sow.mediaLink);
   fetch("/.netlify/functions/sow-save", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
