@@ -39,6 +39,7 @@ exports.handler = async function (event) {
           name: p.name || "",
           address: addressString(p.address),
           url: p.project_url || `https://app.companycam.com/projects/${p.id}`,
+          timelineUrl: p.public_url || "",
           status: p.status || ""
         });
       });

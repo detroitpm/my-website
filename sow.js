@@ -343,7 +343,6 @@ function renderBuilder() {
     container.appendChild(addItemBtn);
   });
 
-  renderQuestions();
 
   var mediaDisplay = document.getElementById("mediaDisplay");
   mediaDisplay.innerHTML = sow.mediaLink
@@ -660,10 +659,6 @@ document.getElementById("addRoomBtn").onclick = function () {
   sow.sections.push({ room: "New Room", items: [{ text: "", labor: null, material: null, optional: false, contractor: "" }] });
   renderBuilder();
 };
-document.getElementById("addQuestionBtn").onclick = function () {
-  sow.questions.push({ text: "", answer: "" });
-  renderBuilder();
-};
 
 function addContractorFromInput() {
   var input = document.getElementById("newContractorInput");
@@ -693,9 +688,28 @@ function refreshSowList() {
   return fetch("/.netlify/functions/sow-list")
     .then(function (r) { return r.json(); })
     .then(function (data) {
-      var current = select.value;
-      select.innerHTML = '<option value="">Load previous SOW&hellip;</option>';
-      (data.sows || []).forEach(function (row) {
+      sowRows = data.sows || [];
+      renderSowOptions();
+    })
+    .catch(function () { /* list unavailable - dropdown just stays empty, not fatal */ });
+}
+
+// The saved-SOW list is long, so the search box above it narrows the
+// dropdown to rows whose address or type of work contain every typed word.
+var sowRows = [];
+function renderSowOptions() {
+  var select = document.getElementById("loadSowSelect");
+  var words = (document.getElementById("sowSearch").value || "").toLowerCase().split(/\s+/).filter(Boolean);
+  var current = select.value;
+  var shown = 0;
+  select.innerHTML = "";
+  var first = document.createElement("option");
+  first.value = "";
+  select.appendChild(first);
+      sowRows.forEach(function (row) {
+        var hay = (row.address + " " + (row.type_of_work || "")).toLowerCase();
+        if (!words.every(function (w) { return hay.indexOf(w) !== -1; })) return;
+        shown++;
         var opt = document.createElement("option");
         opt.value = row.id;
         var d = new Date(row.updated_at);
@@ -711,10 +725,10 @@ function refreshSowList() {
         opt.textContent = label;
         select.appendChild(opt);
       });
-      select.value = current;
-    })
-    .catch(function () { /* list unavailable - dropdown just stays empty, not fatal */ });
+  first.textContent = words.length ? (shown ? shown + " match" + (shown === 1 ? "" : "es") + "\u2026" : "No matches") : "Load previous SOW\u2026";
+  select.value = current;
 }
+document.getElementById("sowSearch").oninput = renderSowOptions;
 
 document.getElementById("saveSowBtn").onclick = function () {
   var status = document.getElementById("saveStatus");
@@ -778,7 +792,6 @@ document.getElementById("loadSowSelect").onchange = function (e) {
 function isValidSowShape(obj) {
   if (!obj || typeof obj !== "object") return false;
   if (!Array.isArray(obj.sections)) return false;
-  if (!Array.isArray(obj.questions)) return false;
   for (var i = 0; i < obj.sections.length; i++) {
     var s = obj.sections[i];
     if (typeof s.room !== "string" || !Array.isArray(s.items)) return false;
@@ -840,9 +853,7 @@ document.getElementById("uploadSowInput").onchange = function (e) {
           })
         };
       }),
-      questions: parsed.questions.length ? parsed.questions.map(function (q) {
-        return { text: q.text || "", answer: q.answer || "" };
-      }) : JSON.parse(JSON.stringify(DEFAULT_SOW.questions))
+      questions: []
     };
     autofillAllFromRates();
     status.textContent = "Loaded “" + (sow.address || "SOW") + "” — " + sow.sections.length + " rooms. Fill in prices, then download or send.";
@@ -952,9 +963,30 @@ function parseCompanyCamProjectId(url) {
 
 document.getElementById("sendCCBtn").onclick = function () {
   var status = document.getElementById("sendStatus");
-  var projectId = parseCompanyCamProjectId(sow.mediaLink);
+  resolveCompanyCamProjectId(sow.mediaLink).then(function (projectId) { sendToCompanyCam(projectId); });
+};
+
+// The Pictures/Videos link is now usually the project's public timeline link
+// (app.companycam.com/timeline/<slug>), which has no project ID in it - look
+// the slug up in the project list to find the ID.
+function resolveCompanyCamProjectId(url) {
+  var id = parseCompanyCamProjectId(url);
+  var m = (url || "").match(/companycam\.com\/timeline\/([A-Za-z0-9]+)/);
+  if (id || !m) return Promise.resolve(id);
+  return fetch("/.netlify/functions/ppr-companycam-projects")
+    .then(function (r) { return r.json(); })
+    .then(function (data) {
+      var list = data.projects || data || [];
+      var p = list.filter(function (x) { return (x.timelineUrl || "").indexOf("/timeline/" + m[1]) !== -1; })[0];
+      return p ? String(p.id) : null;
+    })
+    .catch(function () { return null; });
+}
+
+function sendToCompanyCam(projectId) {
+  var status = document.getElementById("sendStatus");
   if (!projectId) {
-    status.textContent = "Couldn't find a CompanyCam project ID in the Photos/Videos link above. Paste a link like https://app.companycam.com/projects/123456 first.";
+    status.textContent = "Couldn't find a CompanyCam project ID in the Photos/Videos link above. Paste the project's CompanyCam timeline or project link first.";
     status.className = "sendstatus err";
     return;
   }

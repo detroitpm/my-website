@@ -166,11 +166,9 @@ Every line item comes from one of three sources, and each must be visually disti
 - **AI-added** (something *you* noticed independently in a photo with no caption support for it) — badge it distinctly (e.g. "AI-added — not in caption") and default it to **unchecked**, since it's your read, not a human's. These do **not** go in the artifact at all — the user picks them in chat from a numbered photo sheet, and only the picked ones are folded into their rooms. See "Picking the AI-added items" under Delivering the artifact.
 - **Video-derived** (a genuinely new item from a transcript per step 3a, with no matching caption anywhere) — badge it distinctly from both of the above (e.g. "From video walkthrough") but default it to **checked**, same as caption-derived — it's still a human on-site describing a real issue, just narrated instead of typed. Use a different badge color than AI-added so the user can tell "a person said this" apart from "the AI inferred this."
 
-### 7. Always add a closing Questions section
+### 7. No Questions section
 
-Append one final section, "Questions," with exactly these two items, answers left blank:
-- "Is the job 100% done?"
-- "Did I put the keys back?"
+The builder no longer has the two closing questions. Don't add them; pass `"questions": []`.
 
 ### 8. Write video-derived captions back onto uncaptioned photos
 
@@ -196,7 +194,7 @@ back what the user ticked and typed. Don't hand-write the page — use the build
 1. Write the SOW as a state file in the scratchpad (shape is in the docstring of
    `tools/sow-artifact.py`): address, typeOfWork, sections → items with `text`,
    `checked`, `optional`, `badges` (`"video"`, `"new"`), `img` (CompanyCam `web` URL or
-   video `medium` thumbnail), `photoId`, `photoUrl`; plus the two Questions.
+   video `medium` thumbnail), `photoId`, `photoUrl`; `questions` is an empty list.
 2. `python3 tools/sow-artifact.py state.json sow-<address>.html` — it downloads and
    inlines every thumbnail and builds the red SOW page.
 3. Publish it with `capabilities: {"artifact": {}}`. Without that, edits are not saved.
@@ -284,7 +282,7 @@ Once you know the final state, build a JSON file matching this exact schema — 
 {
   "address": "123 Example St, Detroit, MI 48227",
   "typeOfWork": "Pre-inspection list",
-  "mediaLink": "https://app.companycam.com/projects/123456",
+  "mediaLink": "https://app.companycam.com/timeline/AbCd1234",
   "bufferPct": 20,
   "sections": [
     {
@@ -294,10 +292,7 @@ Once you know the final state, build a JSON file matching this exact schema — 
       ]
     }
   ],
-  "questions": [
-    { "text": "Is the job 100% done?", "answer": "" },
-    { "text": "Did I put the keys back?", "answer": "" }
-  ]
+  "questions": []
 }
 ```
 
@@ -306,7 +301,7 @@ Rules for this file:
 - `labor` and `material` carry a **suggested** price, or `null` — see "Suggesting prices" below. Never set a price without also setting `priceSource` and `priceBasis`; an unmarked price is indistinguishable from one the user typed, and the website will treat it as confirmed and learn from it.
 - `optional` is a real boolean (`true`/`false`), taken from whichever items were marked optional/greyed-out in the artifact.
 - `bufferPct` defaults to `20` unless the user says otherwise.
-- `mediaLink` is the primary CompanyCam project's URL (`https://app.companycam.com/projects/{project_id}`) from step 1.
+- `mediaLink` is the primary CompanyCam project's public **timeline** link, its `public_url` (`https://app.companycam.com/timeline/{slug}`) from step 1, so owners and contractors can open the photos without a login. The builder finds the project ID from it for "Send to CompanyCam Files".
 - `photoUrl` makes the line item clickable on the website and in the PDF, linking straight to the source in CompanyCam. Set it whenever a photo backs the item — use that photo's own `photo_url` field (a stable permalink, from `get_photo` or already present on `list_project_photos` results), not the thumbnail/web/original image URIs. For a video-derived item (step 3a) with no matching photo, **omit `photoUrl` entirely.** Do not fall back to the project's `mediaLink`: the website shows a camera icon and a clickable link for any line that has a `photoUrl`, so a project link produces an icon that promises a photo and then reports there isn't one — it did that on 23 of 88 lines on a real SOW. The project's media link already appears once in the report footer, so nothing is lost by leaving these blank. If an item has no source photo at all (write it from memory/inference with nothing to point to), omit `photoUrl` entirely rather than guessing one.
 - Room order and line-item text should match the final (possibly user-edited) state of the artifact, not the original draft.
 

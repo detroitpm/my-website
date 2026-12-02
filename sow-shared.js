@@ -242,7 +242,7 @@ function buildPrintHtml(sow, mode, contractorFilter) {
   // Questions are internal/contractor-facing (e.g. "did you put the keys
   // back") - not relevant to an owner reviewing the scope, so they're
   // dropped from the Owner copy entirely.
-  var qItems = mode === "owner" ? [] : sow.questions.filter(function (q) { return (q.text || "").trim() !== ""; });
+  var qItems = []; void (sow.questions || []).filter(function (q) { return (q.text || "").trim() !== ""; });
   if (qItems.length) {
     html += '<tr class="pv-room-row"><td class="pv-c-room">Questions</td><td class="pv-c-desc"></td></tr>';
     qItems.forEach(function (q) {
