@@ -26,6 +26,7 @@
   .builder h3{margin:0 0 3px;font-size:15px;font-weight:700;letter-spacing:.01em;}
   .builder p{margin:0 0 12px;font-size:13px;color:var(--muted);}
   .bbtns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+  .sow-search{font-family:var(--sans);font-size:13.5px;padding:9px 12px;border:1px solid #d9dae1;min-width:200px;}
   .btn{font-family:var(--sans);font-size:13.5px;padding:10px 15px;border-radius:0;
     border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;line-height:1;font-weight:700;}
   .btn:hover{background:#faf9f7;}
@@ -343,6 +344,7 @@
   <div class="builder no-print" id="builder">
     <div class="builder-inner">
       <div class="bbtns">
+        <input type="search" id="sowSearch" class="sow-search" placeholder="Search properties&hellip;" autocomplete="off">
         <select id="loadSowSelect">
           <option value="">Load previous SOW&hellip;</option>
         </select>
@@ -447,11 +449,6 @@
       </div>
       <p class="scroll-hint no-print">Swipe sideways to see Labor/Material columns on a small screen.</p>
 
-      <div class="section-heading">Questions</div>
-      <div class="sow-table-wrap" id="questionsWrap">
-        <div id="questionsContainer"></div>
-        <button class="btn small no-print addrow-btn" id="addQuestionBtn">+ Add question</button>
-      </div>
 
       <div class="sow-table-wrap" style="margin-top:18px;">
         <div class="footer-row">
