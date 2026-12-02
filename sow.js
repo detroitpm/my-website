@@ -163,6 +163,7 @@ function autofillFromPriceBook() {
       item.book = m.item.name;
       item.qty = m.qty;
       item.material = bookMaterial(m.item.price, m.qty);
+      if (m.item.labor != null && item.labor == null) item.labor = m.item.labor;
       changed = true;
     });
   });
@@ -174,6 +175,10 @@ function applyBookPrice(item) {
   var b = priceBookByName[item.book];
   if (!b) return;
   item.material = bookMaterial(b.price, item.qty);
+  // A book item with a set "labor" (a flat vendor price like tub glazing,
+  // where the material figure is the whole job) fills labor too, so the
+  // past-job match below can't add labor on top.
+  if (b.labor != null && item.labor == null) item.labor = b.labor;
 }
 
 // Fills any item that has no price yet from the closest equivalent job in the

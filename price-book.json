@@ -343,8 +343,9 @@
   {
    "name": "Tub glazing",
    "unit": "tub",
-   "price": 425.0,
-   "source": "Your price",
+   "price": 420.0,
+   "labor": 0,
+   "source": "Vendor flat price ($390) plus cushion; material only, no labor",
    "keywords": [
     "glaze",
     "reglaze",
