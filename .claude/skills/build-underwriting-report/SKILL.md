@@ -30,6 +30,8 @@ Follow `build-sow` steps 1–3a for pulling and reading the source — they appl
 4. **Videos + transcripts** — `list_project_videos`, then `get_video` with `include='transcript'` for each. A narrated walkthrough is usually the richest source. Place each video in walkthrough order by `captured_at`. Segment the transcript by the rooms/units the narrator moves through. Fix obvious speech-to-text errors ("GSA outlet" → "GFCI outlet").
 5. **Caption wins on conflict** with a photo; use the photo to fill in detail and catch captions that are clearly about something else.
 6. **Dedupe** transcript-derived items against caption-derived ones — one clean line per real-world issue, not one per source.
+7. **The video adds line items.** Anything the narrator calls out that no photo caption covers (exterior, garage, roof, yard, things said in passing) becomes its own line, in walkthrough order. Don't drop it for lack of a photo.
+8. **Caption the uncaptioned photos in CompanyCam** — follow `build-sow` step 8 ("Write video-derived captions back onto uncaptioned photos") exactly: automatically, without asking, only on photos with no caption, only where the video (or the matching line item) clearly covers what's in frame, plain verb-first text. Do it on the first pass, alongside the artifact, then attach those newly captioned photos to their line items. Report in the chat reply which photos got captions and which you left blank.
 
 ### The basement is mandatory — open every basement photo at full resolution
 
