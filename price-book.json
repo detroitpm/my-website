@@ -364,7 +364,7 @@
   {
    "name": "Interior paint (whole unit)",
    "unit": "floor sq ft",
-   "price": 0.25,
+   "price": 0.4,
    "source": "Receipts + your past SOWs",
    "keywords": [
     "paint unit",
