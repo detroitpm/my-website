@@ -341,6 +341,18 @@
    "keywords": []
   },
   {
+   "name": "Tub glazing",
+   "unit": "tub",
+   "price": 425.0,
+   "source": "Your price",
+   "keywords": [
+    "glaze",
+    "reglaze",
+    "refinish the tub",
+    "refinish tub"
+   ]
+  },
+  {
    "name": "Caulk",
    "unit": "tube",
    "price": 6.0,
