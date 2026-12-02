@@ -95,7 +95,7 @@ Pick the **clean, marketing-style** shots — a tidy wide shot of the room, good
 - `address` — the **full** property address (street, city, state, ZIP).
 - `inspectionDate` — a human date string (e.g. `"August 27, 2026"`) from the walkthrough photos'/video's `captured_at`.
 - `frontExteriorPhoto` — the image URI of a front-of-house exterior shot if the project has one; else `""`.
-- `preparedFor` — `""` (the PM types the buyer's name on the builder).
+- `preparedFor` — the buyer's full name. Look it up: search Quo contacts for the street address (the seller/walkthrough contact's role usually names the buyer), and search Gmail for the street name (the walkthrough invoice and earlier reports go to the buyer). Use the full name as it appears in the email or invoice. If nothing clearly names the buyer, leave it `""` and say so.
 - `companyName` — `"Detroit Section 8 Property Management"`.
 - `companyCamProjectId` and `mediaLink` — the primary project's id and `https://app.companycam.com/projects/{id}` URL.
 
