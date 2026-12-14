@@ -1,0 +1,128 @@
+{
+  "address": "1202 E Milton Ave, Hazel Park, MI 48030",
+  "typeOfWork": "Punch list",
+  "mediaLink": "https://app.companycam.com/timeline/tkApUfZnkwHEfYLc",
+  "bufferPct": 20,
+  "sections": [
+    {
+      "room": "Exterior",
+      "items": [
+        {
+          "text": "Clean up leaves in the front yard and backyard.",
+          "labor": 108,
+          "material": null,
+          "optional": true,
+          "photoUrl": "https://app.companycam.com/assets/Image/3832345891",
+          "book": "Contractor bags",
+          "qty": null,
+          "priceBasis": "Est. 180 min at $35.71/hr ($250 per 7-hour day) = $108. Rake and bag a thick leaf cover over the front yard and a full fenced backyard; bag count left for you.",
+          "priceSource": "suggested"
+        },
+        {
+          "text": "Clean out the front and back gutters.",
+          "labor": null,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3738668793"
+        },
+        {
+          "text": "Reattach the loose post cap on the front porch railing.",
+          "labor": 9,
+          "material": 10,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3738668841",
+          "priceBasis": "Est. 15 min at $35.71/hr ($250 per 7-hour day) = $9. Set the cap back on the post and fasten it with two exterior screws. Material $10 for the screws.",
+          "priceSource": "suggested"
+        },
+        {
+          "text": "Scrape and paint the peeling window sill on the side of the house.",
+          "labor": 36,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3738668793",
+          "priceBasis": "Est. 60 min at $35.71/hr ($250 per 7-hour day) = $36. Scrape one sill, prime the bare spots, one coat of paint; material left blank because paint may already be on hand.",
+          "priceSource": "suggested"
+        }
+      ]
+    },
+    {
+      "room": "Interior (room to confirm)",
+      "items": [
+        {
+          "text": "Secure the loose outlet and cover plate pulling away from the wall.",
+          "labor": 9,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3738668881",
+          "priceBasis": "Est. 15 min at $35.71/hr ($250 per 7-hour day) = $9. Kill the breaker, tighten the outlet to the box with spacers if needed, refit the plate; material blank in case a new plate or outlet is needed.",
+          "priceSource": "suggested"
+        }
+      ]
+    },
+    {
+      "room": "General",
+      "items": [
+        {
+          "text": "Replace smoke detectors with 10-year sealed smoke detectors — one in each bedroom, one in the hallway (3). Section 8 does not allow the battery type.",
+          "labor": null,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3832433749",
+          "book": "Smoke detector, 10-yr sealed",
+          "qty": 3
+        },
+        {
+          "text": "Replace batteries in the hallway carbon monoxide detector.",
+          "labor": 3,
+          "material": 10,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3832435288",
+          "priceBasis": "Est. 5 min at $35.71/hr ($250 per 7-hour day) = $3. Swap the batteries and test. Material $10 for batteries.",
+          "priceSource": "suggested"
+        }
+      ]
+    },
+    {
+      "room": "Bathroom",
+      "items": [
+        {
+          "text": "Glaze the bathtub — paint is chipping. Section 8 requirement.",
+          "labor": 0,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3832441928",
+          "book": "Tub glazing",
+          "qty": 1,
+          "priceBasis": "Glazing is done by the vendor at a flat price, so the price book carries it as material only ($420) with no crew labor.",
+          "priceSource": "suggested"
+        }
+      ]
+    },
+    {
+      "room": "Laundry Room",
+      "items": [
+        {
+          "text": "Install one carbon monoxide detector in the laundry room.",
+          "labor": 6,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3832342927",
+          "book": "CO detector",
+          "qty": 1,
+          "priceBasis": "Est. 10 min at $35.71/hr ($250 per 7-hour day) = $6. Mount one battery CO detector on the wall and test it. Material from the price book.",
+          "priceSource": "suggested"
+        },
+        {
+          "text": "Install missing window crank on the back laundry room window — left side.",
+          "labor": 9,
+          "material": 10,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3832449735",
+          "priceBasis": "Est. 15 min at $35.71/hr ($250 per 7-hour day) = $9. Push a new crank handle onto the operator stem and set the screw; match the stem type at the store. Material $10.",
+          "priceSource": "suggested"
+        }
+      ]
+    }
+  ],
+  "questions": []
+}
