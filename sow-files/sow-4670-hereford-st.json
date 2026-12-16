@@ -1,0 +1,455 @@
+{
+  "address": "4670 Hereford St, Detroit, MI 48224",
+  "typeOfWork": "Pre-inspection list",
+  "mediaLink": "https://app.companycam.com/timeline/dhL7rcJGiGkagBpD",
+  "bufferPct": 20,
+  "sections": [
+    {
+      "room": "Exterior Front",
+      "items": [
+        {
+          "text": "Fix the trip hazards on the driveway \u2014 multiple cracked, uneven spots, also along the left side walkway.",
+          "labor": 108,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3645578297",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 180 min at $35.71/hr ($250 per 7-hour day) = $108. Grind/patch 4+ uneven, cracked spots on driveway and side walkway."
+        },
+        {
+          "text": "Replace the two front steps with prefab steps \u2014 trip hazard.",
+          "labor": 108,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3649946221",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 180 min at $35.71/hr ($250 per 7-hour day) = $108. Break out 2 crumbling steps, set 2 prefab steps."
+        },
+        {
+          "text": "Secure the loose porch railing \u2014 add a 2x4 next to it to tie it in.",
+          "labor": 27,
+          "material": 10,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3649946267",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 45 min at $35.71/hr ($250 per 7-hour day) = $27. Cut and anchor a 2x4, tie railing in. Material: small parts."
+        },
+        {
+          "text": "Tuck point the bottom of the front porch.",
+          "labor": null,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3649946299"
+        },
+        {
+          "text": "Reconnect the gutter, downspout and downspout extension at the front right corner \u2014 gutter is down on the ground.",
+          "labor": 36,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3649946329",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 60 min at $35.71/hr ($250 per 7-hour day) = $36. Rehang gutter section, reattach downspout and extension."
+        },
+        {
+          "text": "Repair the doorbell \u2014 does not work.",
+          "labor": 18,
+          "material": null,
+          "optional": false,
+          "priceSource": "suggested",
+          "priceBasis": "Est. 30 min at $35.71/hr ($250 per 7-hour day) = $18. Diagnose button/chime/transformer, swap the bad part."
+        }
+      ]
+    },
+    {
+      "room": "Garage",
+      "items": [
+        {
+          "text": "Fix the garage door \u2014 it is off the frame.",
+          "labor": 72,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3649932498",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 120 min at $35.71/hr ($250 per 7-hour day) = $72. Rehang door panels on track/frame, adjust."
+        },
+        {
+          "text": "Board up the garage roof \u2014 holes in the roof.",
+          "labor": null,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3849414726"
+        },
+        {
+          "text": "Seal the garage shut and put the loose trim piece back on the front gable.",
+          "labor": 36,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3849403231",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 60 min at $35.71/hr ($250 per 7-hour day) = $36. Screw door shut, refasten gable trim piece."
+        }
+      ]
+    },
+    {
+      "room": "Exterior Rear",
+      "items": [
+        {
+          "text": "Fix the low cable wire at the rear.",
+          "labor": 12,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3649946034",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 20 min at $35.71/hr ($250 per 7-hour day) = $12. Re-secure/raise the cable line at rear."
+        },
+        {
+          "text": "Replace the broken / missing cover on the electric meter.",
+          "labor": 12,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3649946060",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 20 min at $35.71/hr ($250 per 7-hour day) = $12. Fit new cover on meter enclosure."
+        },
+        {
+          "text": "Call DTE about the low electric wire above the meter \u2014 the outer sheathing on the wire is gone. As of 12/16 the meter itself is missing and the wiring is exposed \u2014 urgent.",
+          "labor": 9,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3649946086",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 15 min at $35.71/hr ($250 per 7-hour day) = $9. Phone call / service request to DTE."
+        },
+        {
+          "text": "Call DTE about weeds and branches touching the electric wire.",
+          "labor": 6,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3649946185",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 10 min at $35.71/hr ($250 per 7-hour day) = $6. Add to same DTE request."
+        },
+        {
+          "text": "Install a downspout extension at the rear.",
+          "labor": null,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3649946115"
+        },
+        {
+          "text": "Clean out the rear yard and garage \u2014 debris, chairs, siding pieces, tires. 1 yard clean out.",
+          "labor": 36,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3649946142",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 60 min at $35.71/hr ($250 per 7-hour day) = $36. Haul ~1 yard: chairs, siding, tires, debris."
+        },
+        {
+          "text": "Tuck point the rear patio.",
+          "labor": 54,
+          "material": 10,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3849416433",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 90 min at $35.71/hr ($250 per 7-hour day) = $54. Mix mortar, tuck point patio brick. Material: small parts."
+        },
+        {
+          "text": "Replace the broken garbage can.",
+          "labor": 6,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3849399045",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 10 min at $35.71/hr ($250 per 7-hour day) = $6. Order and swap can."
+        }
+      ]
+    },
+    {
+      "room": "General",
+      "items": [
+        {
+          "text": "Clean out the entire house \u2014 dining table, chairs, broken glass upstairs, basement. 15 yard clean out total.",
+          "labor": 500,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3849447768",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 840 min at $35.71/hr ($250 per 7-hour day) = $500. 15 yard clean out, ~2 person-days loading."
+        },
+        {
+          "text": "Install blinds on the first floor windows.",
+          "labor": null,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3649947617"
+        },
+        {
+          "text": "Replace one window in each room if needed for Section 8 \u2014 the existing windows can't take screens.",
+          "labor": 268,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3649946348",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 450 min at $35.71/hr ($250 per 7-hour day) = $268. ~5 rooms x 90 min per window, only if Section 8 requires."
+        },
+        {
+          "text": "Install smoke detectors and CO detectors to Section 8 standards \u2014 7 smoke detectors, 5 CO detectors.",
+          "labor": null,
+          "material": null,
+          "optional": false
+        },
+        {
+          "text": "Paint the living room and dining room, including the living room ceiling \u2014 gets rid of the smoke smell.",
+          "labor": 286,
+          "material": null,
+          "optional": false,
+          "priceSource": "suggested",
+          "priceBasis": "Est. 480 min at $35.71/hr ($250 per 7-hour day) = $286. 2 rooms walls + LR ceiling, prime for smoke."
+        },
+        {
+          "text": "Wash the carpet \u2014 stains upstairs.",
+          "labor": 108,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3849453493",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 180 min at $35.71/hr ($250 per 7-hour day) = $108. Machine-wash carpets, spot treat stains."
+        },
+        {
+          "text": "Deep clean the whole house.",
+          "labor": 250,
+          "material": 25,
+          "optional": false,
+          "priceSource": "suggested",
+          "priceBasis": "Est. 420 min at $35.71/hr ($250 per 7-hour day) = $250. Full turn clean, kitchen/bath/floors. Material: small parts."
+        }
+      ]
+    },
+    {
+      "room": "Bathroom",
+      "items": [
+        {
+          "text": "Recaulk the tub where it meets the floor.",
+          "labor": null,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3649946371"
+        },
+        {
+          "text": "Tighten the toilet seat so it does not move \u2014 replace the seat if it won't hold.",
+          "labor": 9,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3649946395",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 15 min at $35.71/hr ($250 per 7-hour day) = $9. Tighten or swap seat hardware."
+        },
+        {
+          "text": "Stabilize the toilet so it does not move.",
+          "labor": 36,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3649946425",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 60 min at $35.71/hr ($250 per 7-hour day) = $36. Pull toilet, new wax ring and bolts, reset.",
+          "book": "Toilet repair part (flapper/fill valve/wax)",
+          "qty": 1
+        },
+        {
+          "text": "Paint under the bathroom vanity.",
+          "labor": 18,
+          "material": 10,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3649946445",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 30 min at $35.71/hr ($250 per 7-hour day) = $18. Clean, prime and paint vanity floor. Material: small parts."
+        },
+        {
+          "text": "Install a cover plate on the GFCI outlet.",
+          "labor": null,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3649946484"
+        },
+        {
+          "text": "Repair the GFCI outlet so it trips.",
+          "labor": null,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3649947549"
+        },
+        {
+          "text": "Glaze the bathtub.",
+          "labor": null,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3849438381"
+        }
+      ]
+    },
+    {
+      "room": "Lower Left Bedroom",
+      "items": [
+        {
+          "text": "Install a closet door knob.",
+          "labor": null,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3649947571"
+        },
+        {
+          "text": "Fix the closet door so it opens, closes and latches easily \u2014 it rubs against the carpet.",
+          "labor": 27,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3649947602",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 45 min at $35.71/hr ($250 per 7-hour day) = $27. Trim door bottom, adjust strike so it latches."
+        }
+      ]
+    },
+    {
+      "room": "Upper Bedroom",
+      "items": [
+        {
+          "text": "Fix the bedroom door so it latches.",
+          "labor": null,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3649947645"
+        },
+        {
+          "text": "Replace the cracked lower left window panel.",
+          "labor": null,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3649947697"
+        },
+        {
+          "text": "Seal shut the small attic access door.",
+          "labor": 9,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3649947715",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 15 min at $35.71/hr ($250 per 7-hour day) = $9. Screw door shut."
+        },
+        {
+          "text": "Paint the upper bedroom.",
+          "labor": null,
+          "material": null,
+          "optional": false
+        }
+      ]
+    },
+    {
+      "room": "Stairs",
+      "items": [
+        {
+          "text": "Tighten the upper part of the stair banister.",
+          "labor": 12,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3649947673",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 20 min at $35.71/hr ($250 per 7-hour day) = $12. Re-anchor upper bracket."
+        }
+      ]
+    },
+    {
+      "room": "Kitchen",
+      "items": [
+        {
+          "text": "Paint under the kitchen cabinet.",
+          "labor": 18,
+          "material": 10,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3649947748",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 30 min at $35.71/hr ($250 per 7-hour day) = $18. Clean, prime and paint cabinet floor. Material: small parts."
+        },
+        {
+          "text": "Paint the kitchen ceiling.",
+          "labor": 72,
+          "material": null,
+          "optional": false,
+          "priceSource": "suggested",
+          "priceBasis": "Est. 120 min at $35.71/hr ($250 per 7-hour day) = $72. Mask, roll ceiling 2 coats."
+        }
+      ]
+    },
+    {
+      "room": "Basement",
+      "items": [
+        {
+          "text": "Install a hot water tank \u2014 missing.",
+          "labor": null,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3649947771"
+        },
+        {
+          "text": "Install a furnace \u2014 missing.",
+          "labor": null,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3649947799"
+        },
+        {
+          "text": "Get the water on \u2014 water does not appear to be on at the meter.",
+          "labor": 18,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3849477098",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 30 min at $35.71/hr ($250 per 7-hour day) = $18. Open curb/meter valve or call water dept, check for leaks."
+        },
+        {
+          "text": "Paint the basement floor with colored flecks.",
+          "labor": null,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3649947826"
+        },
+        {
+          "text": "Stabilize the laundry tub so it does not move.",
+          "labor": 12,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3649947860",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 20 min at $35.71/hr ($250 per 7-hour day) = $12. Tighten/brace legs, anchor tub."
+        },
+        {
+          "text": "Secure the circuit panel so it does not move \u2014 firm against the wall.",
+          "labor": 27,
+          "material": 10,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3649947882",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 45 min at $35.71/hr ($250 per 7-hour day) = $27. Add backer and anchors, fasten panel to wall. Material: small parts."
+        },
+        {
+          "text": "Paint the section of basement wall with the mildew-like stain \u2014 just the back wall where the washer and dryer are.",
+          "labor": 36,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3649947905",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 60 min at $35.71/hr ($250 per 7-hour day) = $36. Scrub and paint back wall by washer/dryer."
+        },
+        {
+          "text": "Remove all ceiling tiles and the drop ceiling grid in the basement, plus loose insulation off the walls and ceiling.",
+          "labor": 143,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3849479450",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 240 min at $35.71/hr ($250 per 7-hour day) = $143. Pull tiles, grid and loose insulation, bag it."
+        }
+      ]
+    }
+  ],
+  "questions": []
+}
