@@ -285,6 +285,15 @@
           "material": null,
           "optional": false,
           "photoUrl": "https://app.companycam.com/assets/Image/3849438381"
+        },
+        {
+          "text": "Replace the bathroom window \u2014 broken panes, boarded up since 11/24.",
+          "labor": 72,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3792014509",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 120 min at $35.71/hr ($250 per 7-hour day) = $72. Pull boards and old sash, set and seal new window. Window size/style not known from photo \u2014 material left blank."
         }
       ]
     },
