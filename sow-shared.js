@@ -141,7 +141,7 @@ function bestRateMatch(text, rates) {
 function computeRoomSubtotal(section) {
   var subtotal = 0;
   section.items.forEach(function (item) {
-    if (item.optional) return;
+    if (item.optional || item.capex) return;
     subtotal += (Number(item.labor) || 0) + (Number(item.material) || 0);
   });
   return subtotal;
@@ -151,7 +151,7 @@ function computeTotals(sow) {
   var labor = 0, materialPlusLabor = 0;
   sow.sections.forEach(function (section) {
     section.items.forEach(function (item) {
-      if (item.optional) return;
+      if (item.optional || item.capex) return;
       var l = Number(item.labor) || 0;
       var m = Number(item.material) || 0;
       labor += l;
@@ -170,12 +170,37 @@ function computeContractorLaborTotal(sow, contractorName) {
   var total = 0;
   sow.sections.forEach(function (section) {
     section.items.forEach(function (item) {
-      if (item.optional) return;
+      if (item.optional || item.capex) return;
       if ((item.contractor || "") !== contractorName) return;
       total += Number(item.labor) || 0;
     });
   });
   return total;
+}
+
+// CapEx and Optional lines are both left out of the main totals above, and
+// each gets its own total at the bottom of the SOW instead. flag is "capex"
+// or "optional". Only lines with text count, so a blank flagged line doesn't
+// make an empty total show up. contractorName (optional) narrows it to one
+// contractor's lines, for a filtered contractor copy.
+// Returns { count, labor, ownerTotal } - labor is what a contractor copy
+// shows, ownerTotal (labor + material, incl. buffer) what the owner sees.
+function computeFlaggedTotal(sow, flag, contractorName) {
+  var count = 0, labor = 0, materialPlusLabor = 0;
+  sow.sections.forEach(function (section) {
+    section.items.forEach(function (item) {
+      if (!item[flag]) return;
+      if ((item.text || "").trim() === "") return;
+      if (contractorName && (item.contractor || "") !== contractorName) return;
+      var l = Number(item.labor) || 0;
+      var m = Number(item.material) || 0;
+      count++;
+      labor += l;
+      materialPlusLabor += l + m;
+    });
+  });
+  var bufferPct = Number(sow.bufferPct) || 0;
+  return { count: count, labor: labor, ownerTotal: materialPlusLabor * (1 + bufferPct / 100) };
 }
 
 // ---- Print view (static HTML string) ----
@@ -233,9 +258,9 @@ function buildPrintHtml(sow, mode, contractorFilter) {
       // label or icon, just the same text wrapped in <a>.
       var descText = escapeHtml(item.text);
       var desc = isPhotoLink(item.photoUrl) ? '<a href="' + escapeHtml(item.photoUrl) + '">' + descText + "</a>" : descText;
-      html += '<tr class="pv-item-row' + (item.optional ? " optional" : "") + '">' +
+      html += '<tr class="pv-item-row' + (item.optional ? " optional" : "") + (item.capex ? " capex" : "") + '">' +
         '<td class="pv-c-room"></td>' +
-        '<td class="pv-c-desc">&#9744; ' + (item.optional ? '<span class="tag">OPTIONAL</span>' : "") + desc + contractorTag + priceTag + "</td></tr>";
+        '<td class="pv-c-desc">&#9744; ' + (item.optional ? '<span class="tag">OPTIONAL</span>' : "") + (item.capex ? '<span class="tag capex-tag">CAPEX</span>' : "") + desc + contractorTag + priceTag + "</td></tr>";
     });
   });
 
@@ -277,6 +302,15 @@ function buildPrintHtml(sow, mode, contractorFilter) {
   } else {
     html += '<div class="pv-total"><span>Total (Estimate)</span><span class="n">' + currency(total.ownerTotal) + "</span></div>";
   }
+  // CapEx / Optional totals - each one only when this copy actually has
+  // lines of that kind (a filtered contractor copy counts only their lines).
+  [["capex", "CapEx Total"], ["optional", "Optional Total"]].forEach(function (pair) {
+    var ft = computeFlaggedTotal(sow, pair[0], isFiltered ? contractorFilter : "");
+    if (!ft.count) return;
+    var value = mode === "contractor" ? ft.labor : ft.ownerTotal;
+    var basis = mode === "contractor" ? " (Labor)" : " (Estimate)";
+    html += '<div class="pv-subtotal pv-subtotal-' + pair[0] + '"><span>' + pair[1] + basis + '</span><span class="n">' + currency(value) + "</span></div>";
+  });
   html += "</div>";
   return html;
 }
@@ -290,7 +324,7 @@ function buildPrintHtml(sow, mode, contractorFilter) {
 // mix of #999/#bbb/#ccc. Gold shows up in exactly two places: the room-label
 // stripe and the total figure. Nowhere else picks up a stray accent color.
 var PRINT_CSS = [
-  ':root{ --ink:#1a1a1a; --gold:#d4af37; --gold-ink:#8a6d16; --muted:#6b6b6b; --line:#e5e4e1; --line-soft:#d3d3d3; --panel:#f5f4f1; --paper:#ffffff; --grey-opt:#e9e7e1; --sans:Arial,Helvetica,sans-serif; }',
+  ':root{ --ink:#1a1a1a; --gold:#d4af37; --gold-ink:#8a6d16; --muted:#6b6b6b; --line:#e5e4e1; --line-soft:#d3d3d3; --panel:#f5f4f1; --paper:#ffffff; --grey-opt:#e9e7e1; --capex:#ffd60a; --sans:Arial,Helvetica,sans-serif; }',
   '*{box-sizing:border-box;} body{margin:0;background:#fff;color:var(--ink);font-family:var(--sans);font-size:16px;}',
   '.pv-doc{border:4px solid #000;}',
   '.pv-header{background:var(--ink);color:#fff;padding:16px 18px 14px;}',
@@ -313,7 +347,11 @@ var PRINT_CSS = [
   '.pv-table tr.pv-footer-row td.pv-c-room{padding:9px 10px;font-weight:800;background:var(--ink);color:#fff;}',
   '.pv-table tr.pv-footer-row td.pv-c-desc{border-left:1.5px solid #000;padding:9px 10px;word-break:break-all;}',
   '.pv-total{border-top:4px solid #000;background:var(--ink);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;font-weight:800;font-size:17px;}',
-  '.pv-total .n{color:var(--gold);font-size:19px;}'
+  '.pv-total .n{color:var(--gold);font-size:19px;}',
+  '.pv-table tr.pv-item-row td.pv-c-desc .tag.capex-tag{background:var(--capex);}',
+  '.pv-subtotal{border-top:1.5px solid #000;padding:10px 18px;display:flex;justify-content:space-between;font-weight:800;font-size:15px;}',
+  '.pv-subtotal-capex{background:var(--capex);color:var(--ink);}',
+  '.pv-subtotal-optional{background:var(--grey-opt);color:var(--ink);}'
 ].join("\n");
 
 // Wraps buildPrintHtml()'s output in a standalone page for headless-Chrome

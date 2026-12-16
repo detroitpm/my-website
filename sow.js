@@ -331,11 +331,12 @@ function renderBuilder() {
         : '';
       row.innerHTML =
         '<div class="c-room-blank"></div>' +
-        '<div class="c-desc"><div class="desc-main"><textarea rows="1" class="item-text" data-s="' + sIdx + '" data-i="' + iIdx + '">' + escapeHtml(item.text) + '</textarea>' + photoLinkHtml + '</div>' + basisHtml + bookLineHtml(item, sIdx, iIdx) + '</div>' +
+        '<div class="c-desc"><div class="desc-main"><textarea rows="1" class="item-text" data-s="' + sIdx + '" data-i="' + iIdx + '">' + escapeHtml(item.text) + '</textarea>' + (item.capex ? '<span class="capex-label">CapEx</span>' : '') + photoLinkHtml + '</div>' + basisHtml + bookLineHtml(item, sIdx, iIdx) + '</div>' +
         '<div class="c-contractor"><select class="contractor-select" data-s="' + sIdx + '" data-i="' + iIdx + '">' + contractorOptionsHtml(item.contractor || "") + '</select></div>' +
         '<div class="c-labor"><input type="number" class="price' + unconfirmedCls + '" data-s="' + sIdx + '" data-i="' + iIdx + '" data-field="labor" value="' + (item.labor != null ? item.labor : "") + '" placeholder="0"></div>' +
         '<div class="c-material"><input type="number" class="price' + unconfirmedCls + '" data-s="' + sIdx + '" data-i="' + iIdx + '" data-field="material" value="' + (item.material != null ? item.material : "") + '" placeholder="0"></div>' +
         '<div class="c-opt"><input type="checkbox" data-s="' + sIdx + '" data-i="' + iIdx + '" class="optcheck" ' + (item.optional ? "checked" : "") + '></div>' +
+        '<div class="c-capex"><input type="checkbox" data-s="' + sIdx + '" data-i="' + iIdx + '" class="capexcheck" ' + (item.capex ? "checked" : "") + '></div>' +
         '<div class="c-del"><button data-s="' + sIdx + '" data-i="' + iIdx + '" data-act="delitem">&#10005;</button></div>';
       container.appendChild(row);
     });
@@ -361,6 +362,7 @@ function renderBuilder() {
   overrideInput.placeholder = String(totals.contractorTotal);
   updateContractorVariance(totals.contractorTotal);
   document.getElementById("ownerTotalDisplay").textContent = currency(totals.ownerTotal);
+  updateFlaggedTotalsDisplay();
 
   attachBuilderListeners();
   document.querySelectorAll(".item-text").forEach(autoGrow);
@@ -393,8 +395,19 @@ function refreshTotalsDisplay(s) {
   document.getElementById("contractorTotalOverrideInput").placeholder = String(totals.contractorTotal);
   updateContractorVariance(totals.contractorTotal);
   document.getElementById("ownerTotalDisplay").textContent = currency(totals.ownerTotal);
+  updateFlaggedTotalsDisplay();
   var subtotalEl = document.querySelector('.room-subtotal[data-s="' + s + '"]');
   if (subtotalEl) subtotalEl.textContent = currency(computeRoomSubtotal(sow.sections[s]));
+}
+
+// CapEx / Optional total bands under the owner total - each is hidden unless
+// the SOW has at least one line of that kind.
+function updateFlaggedTotalsDisplay() {
+  ["capex", "optional"].forEach(function (flag) {
+    var ft = computeFlaggedTotal(sow, flag);
+    document.getElementById(flag + "TotalBand").hidden = !ft.count;
+    document.getElementById(flag + "TotalDisplay").textContent = currency(ft.ownerTotal);
+  });
 }
 
 // Shows how far the manual override is from the computed (line-item-sum)
@@ -539,6 +552,7 @@ document.getElementById("mediaInput").onchange = function (e) { sow.mediaLink = 
       document.getElementById("contractorTotalOverrideInput").placeholder = String(totals.contractorTotal);
       updateContractorVariance(totals.contractorTotal);
       document.getElementById("ownerTotalDisplay").textContent = currency(totals.ownerTotal);
+      updateFlaggedTotalsDisplay();
       var subtotalEl = document.querySelector('.room-subtotal[data-s="' + s + '"]');
       if (subtotalEl) subtotalEl.textContent = currency(computeRoomSubtotal(sow.sections[s]));
       pushStateToUrl();
@@ -620,7 +634,19 @@ document.getElementById("mediaInput").onchange = function (e) { sow.mediaLink = 
 
   document.querySelectorAll(".optcheck").forEach(function (el) {
     el.onchange = function (e) {
-      sow.sections[e.target.dataset.s].items[e.target.dataset.i].optional = e.target.checked;
+      var it = sow.sections[e.target.dataset.s].items[e.target.dataset.i];
+      it.optional = e.target.checked;
+      // A line is either Optional or CapEx, not both - each has its own total.
+      if (it.optional) it.capex = false;
+      renderBuilder();
+    };
+  });
+
+  document.querySelectorAll(".capexcheck").forEach(function (el) {
+    el.onchange = function (e) {
+      var it = sow.sections[e.target.dataset.s].items[e.target.dataset.i];
+      it.capex = e.target.checked;
+      if (it.capex) it.optional = false;
       renderBuilder();
     };
   });
@@ -643,7 +669,7 @@ document.getElementById("mediaInput").onchange = function (e) { sow.mediaLink = 
 
   document.querySelectorAll('[data-act="additem"]').forEach(function (el) {
     el.onclick = function (e) {
-      sow.sections[e.currentTarget.dataset.s].items.push({ text: "", labor: null, material: null, optional: false, contractor: "", photoUrl: null });
+      sow.sections[e.currentTarget.dataset.s].items.push({ text: "", labor: null, material: null, optional: false, capex: false, contractor: "", photoUrl: null });
       renderBuilder();
     };
   });
@@ -663,7 +689,7 @@ document.getElementById("mediaInput").onchange = function (e) { sow.mediaLink = 
 }
 
 document.getElementById("addRoomBtn").onclick = function () {
-  sow.sections.push({ room: "New Room", items: [{ text: "", labor: null, material: null, optional: false, contractor: "" }] });
+  sow.sections.push({ room: "New Room", items: [{ text: "", labor: null, material: null, optional: false, capex: false, contractor: "" }] });
   renderBuilder();
 };
 
@@ -849,7 +875,7 @@ document.getElementById("uploadSowInput").onchange = function (e) {
         return {
           room: s.room || "",
           items: s.items.map(function (it) {
-            var item = { text: it.text || "", labor: it.labor != null ? it.labor : null, material: it.material != null ? it.material : null, optional: !!it.optional, contractor: it.contractor || "", photoUrl: it.photoUrl || null };
+            var item = { text: it.text || "", labor: it.labor != null ? it.labor : null, material: it.material != null ? it.material : null, optional: !!it.optional, capex: !!it.capex && !it.optional, contractor: it.contractor || "", photoUrl: it.photoUrl || null };
             // Keep the "this is a guess" marker the build-sow skill puts on
             // its suggested prices. Dropping it made a suggestion look like a
             // price the user had accepted, and saving then wrote it into the
