@@ -1,0 +1,375 @@
+{
+  "address": "4505 Seminole St, Detroit, MI 48214",
+  "typeOfWork": "Move-out scope of work",
+  "mediaLink": "https://app.companycam.com/timeline/6Eken7g64ho46wvf?include_description=true",
+  "bufferPct": 20,
+  "keyLocation": "Hidden key in the garage, on top of a wooden post in a back corner",
+  "showKeyLocation": true,
+  "sections": [
+    {
+      "room": "Exterior Front",
+      "items": [
+        {
+          "text": "Tighten the loose railing on the front steps.",
+          "labor": null,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3856264030"
+        },
+        {
+          "text": "Scrape and paint the front steps and front porch floor where the paint is worn off.",
+          "labor": 143,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3856265062",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 240 min at $35.71/hr ($250 per 7-hour day) = $143. Scrape loose paint, prime bare spots, paint steps and porch floor (~13 steps + porch). Paint left blank."
+        },
+        {
+          "text": "Replace the missing front porch light. Only the bare socket is left on the brick. Install fixture and bulb.",
+          "labor": 27,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3856266059",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 45 min at $35.71/hr ($250 per 7-hour day) = $27. Mount exterior fixture on the existing box, wire, bulb, test. Fixture left blank, depends on the one you pick."
+        },
+        {
+          "text": "Fix the front security door handle. Part of the handle is missing.",
+          "labor": 18,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3856266637",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 30 min at $35.71/hr ($250 per 7-hour day) = $18. Swap the broken handle set on the storm/security door. Handle left blank, depends on the door's make."
+        },
+        {
+          "text": "Install visible house numbers on the front of the house.",
+          "labor": 9,
+          "material": 10,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3826174672",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 15 min at $35.71/hr ($250 per 7-hour day) = $9. Drill and mount numbers by the front door. Material $10 for numbers."
+        }
+      ]
+    },
+    {
+      "room": "Living Room",
+      "items": [
+        {
+          "text": "Patch the crack in the living room ceiling.",
+          "labor": 54,
+          "material": 10,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3856268693",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 90 min at $35.71/hr ($250 per 7-hour day) = $54. Cut out loose plaster, tape, two coats of mud, sand. Material $10 for tape and mud."
+        },
+        {
+          "text": "Replace the burnt outlet in the living room.",
+          "labor": null,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3822941530"
+        },
+        {
+          "text": "Replace the sash on the living room middle window.",
+          "labor": 54,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3823838531",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 90 min at $35.71/hr ($250 per 7-hour day) = $54. Pull old sash, fit and install new one, test lock. Sash left blank, size unknown."
+        },
+        {
+          "text": "Adjust or replace the sash on the living room far right window.",
+          "labor": 36,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3826200539",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 60 min at $35.71/hr ($250 per 7-hour day) = $36. Try adjusting first; replace if needed. Sash left blank, size unknown."
+        }
+      ]
+    },
+    {
+      "room": "Kitchen",
+      "items": [
+        {
+          "text": "Unclog the kitchen sink.",
+          "labor": 27,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3822935329",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 45 min at $35.71/hr ($250 per 7-hour day) = $27. Pull trap, snake the line, reassemble, test."
+        },
+        {
+          "text": "Put the kitchen pantry door back on its hinges.",
+          "labor": null,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3822934888"
+        }
+      ]
+    },
+    {
+      "room": "Stairs to 2nd Floor",
+      "items": [
+        {
+          "text": "Install the missing railing on the stairs going up to the 2nd floor.",
+          "labor": 54,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3856271459",
+          "book": "Handrail (wood)",
+          "qty": null,
+          "priceSource": "suggested",
+          "priceBasis": "Est. 90 min at $35.71/hr ($250 per 7-hour day) = $54. Mount brackets into studs and install rail on one side of the stair run."
+        }
+      ]
+    },
+    {
+      "room": "2nd Floor Right Bedroom",
+      "items": [
+        {
+          "text": "Install a bulb in the 2nd floor right bedroom closet light.",
+          "labor": 3,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3856276800",
+          "book": "Light bulb",
+          "qty": 1,
+          "priceSource": "suggested",
+          "priceBasis": "Est. 5 min at $35.71/hr ($250 per 7-hour day) = $3. Screw in one bulb."
+        },
+        {
+          "text": "Replace the 2nd floor right bedroom light fixture, or put a globe on it.",
+          "labor": null,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3856277230"
+        },
+        {
+          "text": "Fix the lock on the right window in the 2nd floor right bedroom so it locks.",
+          "labor": 12,
+          "material": 10,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3856279571",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 20 min at $35.71/hr ($250 per 7-hour day) = $12. Realign or replace the sash lock. Material $10 for a sash lock."
+        },
+        {
+          "text": "Secure the loose wall outlet in the 2nd floor bedroom.",
+          "labor": 6,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3823828662",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 10 min at $35.71/hr ($250 per 7-hour day) = $6. Shim and tighten the outlet to its box, replace plate if needed."
+        }
+      ]
+    },
+    {
+      "room": "2nd Floor Bathroom",
+      "items": [
+        {
+          "text": "Replace the cracked bathroom sink.",
+          "labor": 90,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3856282216",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 150 min at $35.71/hr ($250 per 7-hour day) = $90. Shut off, disconnect, pull pedestal sink, set new one, reconnect faucet and drain, caulk, test. Sink left blank, depends on the model."
+        },
+        {
+          "text": "Install a shower head in the bathroom.",
+          "labor": 9,
+          "material": 25,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3823916589",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 15 min at $35.71/hr ($250 per 7-hour day) = $9. Thread on new shower head with tape. Material $25."
+        }
+      ]
+    },
+    {
+      "room": "2nd Floor Rear Right Bedroom",
+      "items": [
+        {
+          "text": "Install the missing window in the 2nd floor rear right bedroom. Only the storm window is there.",
+          "labor": 108,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3856288924",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 180 min at $35.71/hr ($250 per 7-hour day) = $108. Measure, fit and install a new window/sash in the opening. Window left blank, size unknown."
+        }
+      ]
+    },
+    {
+      "room": "2nd Floor Rear Left Bedroom",
+      "items": [
+        {
+          "text": "Install a screen in the 2nd floor rear left bedroom window.",
+          "labor": 12,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3856290127",
+          "book": "Window screen (rebuild)",
+          "qty": 1,
+          "priceSource": "suggested",
+          "priceBasis": "Est. 20 min at $35.71/hr ($250 per 7-hour day) = $12. Rebuild/fit one screen."
+        }
+      ]
+    },
+    {
+      "room": "3rd Floor Bedroom",
+      "items": [
+        {
+          "text": "Tighten the railing on the stairs up to the 3rd floor.",
+          "labor": 9,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3856297076",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 15 min at $35.71/hr ($250 per 7-hour day) = $9. Re-anchor brackets into studs."
+        },
+        {
+          "text": "Install the missing railing at the top of the 3rd floor stairs.",
+          "labor": null,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3856301729"
+        },
+        {
+          "text": "Paint the 3rd floor bedroom door.",
+          "labor": 27,
+          "material": 10,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3856299890",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 45 min at $35.71/hr ($250 per 7-hour day) = $27. Light sand, paint both sides of one door. Material $10."
+        },
+        {
+          "text": "Re-lay or replace the 3rd floor bedroom flooring that is coming up. About 60 sq ft.",
+          "labor": 108,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3856298757",
+          "book": "LVP flooring",
+          "qty": 60,
+          "priceSource": "suggested",
+          "priceBasis": "Est. 180 min at $35.71/hr ($250 per 7-hour day) = $108. Pull loose planks, re-lay or replace about 60 sq ft of LVP."
+        },
+        {
+          "text": "Replace the 3 light fixtures missing globes in the 3rd floor bedroom, or install new globes.",
+          "labor": 54,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3856299084",
+          "book": "Light fixture (flush mount)",
+          "qty": 3,
+          "priceSource": "suggested",
+          "priceBasis": "Est. 90 min at $35.71/hr ($250 per 7-hour day) = $54. 3 fixtures at ~30 min each."
+        }
+      ]
+    },
+    {
+      "room": "Basement",
+      "items": [
+        {
+          "text": "Install a graspable handrail on the basement stairs.",
+          "labor": null,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3856305993"
+        },
+        {
+          "text": "Install spindles on the basement stairs so a kid can't fall through.",
+          "labor": null,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3856305993"
+        },
+        {
+          "text": "Put the front access panel back on the furnace. It's missing.",
+          "labor": 6,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3856309593",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 10 min at $35.71/hr ($250 per 7-hour day) = $6. Set and secure the panel. Panel left blank, if not on site it has to be ordered for that furnace."
+        },
+        {
+          "text": "Install a bulb in the basement furnace room light.",
+          "labor": 3,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3856310493",
+          "book": "Light bulb",
+          "qty": 1,
+          "priceSource": "suggested",
+          "priceBasis": "Est. 5 min at $35.71/hr ($250 per 7-hour day) = $3. Screw in one bulb."
+        }
+      ]
+    },
+    {
+      "room": "Exterior Rear",
+      "items": [
+        {
+          "text": "Tighten both railings on the rear steps.",
+          "labor": 18,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3856516071",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 30 min at $35.71/hr ($250 per 7-hour day) = $18. Re-anchor both railings, 2 x 15 min."
+        }
+      ]
+    },
+    {
+      "room": "General",
+      "items": [
+        {
+          "text": "Paint the whole house.",
+          "labor": null,
+          "material": null,
+          "optional": false
+        },
+        {
+          "text": "Replace the 1st floor blinds.",
+          "labor": null,
+          "material": null,
+          "optional": false
+        },
+        {
+          "text": "Remove the boards from the windows.",
+          "labor": 36,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3823828741",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 60 min at $35.71/hr ($250 per 7-hour day) = $36. Unscrew plywood from about 6 windows, ~10 min each."
+        },
+        {
+          "text": "Install smoke and CO detectors to Section 8 standards. Missing on the 3rd floor.",
+          "labor": null,
+          "material": null,
+          "optional": false
+        },
+        {
+          "text": "Clean out the whole house, including the two mattresses on the 3rd floor. About 5 yards.",
+          "labor": 143,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3856299890",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 240 min at $35.71/hr ($250 per 7-hour day) = $143. Bag and haul about 5 yards, including 2 mattresses. Dump fee left blank."
+        }
+      ]
+    }
+  ],
+  "questions": []
+}
