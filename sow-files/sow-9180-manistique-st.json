@@ -1,0 +1,220 @@
+{
+  "address": "9180 Manistique St, Detroit, MI 48224",
+  "typeOfWork": "Move-out scope of work",
+  "mediaLink": "https://app.companycam.com/timeline/tEiTNvmjPuZoCDcv?include_description=true",
+  "bufferPct": 20,
+  "sections": [
+    {
+      "room": "Exterior",
+      "items": [
+        {
+          "text": "Clear the vines off the sides of the house.",
+          "labor": 54,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865500692",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 90 min at $35.71/hr ($250 per 7-hour day) = $54. Pull ivy off the brick on both sides and clear the gas meter."
+        },
+        {
+          "text": "Clean up the backyard. Weeds and brush are 4 to 5 feet high.",
+          "labor": 215,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865501266",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 360 min at $35.71/hr ($250 per 7-hour day) = $215. Cut the whole yard down, clear along the fence and garage, bag and haul. Material left blank: bags and haul cost not known."
+        },
+        {
+          "text": "Repair the garage door so it opens and closes. Stuck shut, may just need to be bent back.",
+          "labor": 36,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865501060",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 60 min at $35.71/hr ($250 per 7-hour day) = $36. Free the door, bend the section and track back, test. Material left blank: parts not known until it is opened."
+        },
+        {
+          "text": "Install a downspout extension at the right rear so water drains away from the foundation.",
+          "labor": 5,
+          "material": 9,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865501452",
+          "book": "Downspout extension",
+          "qty": 1,
+          "priceSource": "matched",
+          "priceBasis": "Install a downspout extension at the right side rear so water drains away from the house."
+        }
+      ]
+    },
+    {
+      "room": "General",
+      "items": [
+        {
+          "text": "Clean out the house: basement, bathroom, right bedroom and closet. (10 yard)",
+          "labor": 250,
+          "material": 25,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865733223",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 420 min at $35.71/hr ($250 per 7-hour day) = $250. One person for a full day: bag loose items, carry up from the basement, load and dump. Material $25, same as your past 10-yard clean out."
+        },
+        {
+          "text": "Install 10-year sealed smoke detectors and CO detectors to meet Section 8 standards (5 smoke, 4 CO)",
+          "labor": 30,
+          "material": 240,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865501802",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 50 min at $35.71/hr ($250 per 7-hour day) = $30. 9 detectors. Material from the price book: 5 smoke at $28 + 4 CO at $25 = $240."
+        }
+      ]
+    },
+    {
+      "room": "Kitchen",
+      "items": [
+        {
+          "text": "Replace the light bulb in the kitchen ceiling light. It does not come on.",
+          "labor": 3,
+          "material": 2.5,
+          "optional": false,
+          "book": "Light bulb",
+          "qty": 1,
+          "priceSource": "suggested",
+          "priceBasis": "Est. 5 min at $35.71/hr ($250 per 7-hour day) = $3. Swap the bulb and test the switch."
+        }
+      ]
+    },
+    {
+      "room": "Bathroom",
+      "items": [
+        {
+          "text": "Make a new access panel that fits the opening behind the tub.",
+          "labor": 27,
+          "material": 10,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865501670",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 45 min at $35.71/hr ($250 per 7-hour day) = $27. Square up the opening, cut and screw on a new panel. Material $10, same as your past access panel job."
+        },
+        {
+          "text": "Caulk around the tub where needed.",
+          "labor": 9,
+          "material": 6,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865501715",
+          "book": "Caulk",
+          "qty": 1,
+          "priceSource": "suggested",
+          "priceBasis": "Est. 15 min at $35.71/hr ($250 per 7-hour day) = $9. Scrape loose caulk and run a new bead."
+        },
+        {
+          "text": "Install two working light bulbs in the bathroom light.",
+          "labor": 10,
+          "material": 5,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865501739",
+          "book": "Light bulb",
+          "qty": 2,
+          "priceSource": "matched",
+          "priceBasis": "Install two working light bulbs in the bathroom light fixture."
+        }
+      ]
+    },
+    {
+      "room": "Right Bedroom",
+      "items": [
+        {
+          "text": "Install a screen in the rear window. It is missing.",
+          "labor": 8,
+          "material": 18,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865501781",
+          "book": "Window screen (rebuild)",
+          "qty": 1,
+          "priceSource": "matched",
+          "priceBasis": "Install a screen in the rear window."
+        }
+      ]
+    },
+    {
+      "room": "Left Bedroom",
+      "items": [
+        {
+          "text": "Caulk and paint the crack in the bedroom door.",
+          "labor": 18,
+          "material": 6,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865506862",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 30 min at $35.71/hr ($250 per 7-hour day) = $18. Fill, sand, touch up. Material is one tube of caulk; paint not included.",
+          "book": "Caulk",
+          "qty": 1
+        },
+        {
+          "text": "Adjust the bedroom door so it does not drag on the carpet.",
+          "labor": 18,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865506862",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 30 min at $35.71/hr ($250 per 7-hour day) = $18. Pull the door, trim the bottom, rehang."
+        },
+        {
+          "text": "Seal shut the door going to the back patio.",
+          "labor": 12,
+          "material": 5,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865507817",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 20 min at $35.71/hr ($250 per 7-hour day) = $12. Screw shut and caulk the edges. Material $5 for screws and caulk, same as your past garage seal job."
+        }
+      ]
+    },
+    {
+      "room": "Upstairs",
+      "items": [
+        {
+          "text": "Fix the latch on the attic access door so it stays shut.",
+          "labor": 5,
+          "material": null,
+          "optional": false,
+          "priceSource": "matched",
+          "priceBasis": "Seal shut the small attic access door."
+        }
+      ]
+    },
+    {
+      "room": "Basement",
+      "items": [
+        {
+          "text": "Install vertical spindles on both sides of the basement stairs — no more than a 4-inch gap.",
+          "labor": 85,
+          "material": 50,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865733212",
+          "priceSource": "matched",
+          "priceBasis": "Install vertical spindles on both sides of the basement stairs — no more than a 4-inch gap."
+        },
+        {
+          "text": "Clean the dryer lint off the basement wall and floor.",
+          "labor": 12,
+          "material": null,
+          "optional": false,
+          "priceSource": "suggested",
+          "priceBasis": "Est. 20 min at $35.71/hr ($250 per 7-hour day) = $12. Scrape and sweep, bag it."
+        },
+        {
+          "text": "Paint the basement wall from the water meter to the electric panel.",
+          "labor": 45,
+          "material": 40,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865733242",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 75 min at $35.71/hr ($250 per 7-hour day) = $45. Scrape, one section of block wall, one to two coats. Material $40, same as your past job painting one section of basement wall."
+        }
+      ]
+    }
+  ],
+  "questions": []
+}
