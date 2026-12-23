@@ -1,0 +1,512 @@
+{
+  "address": "12494 Whitehill St, Detroit, MI 48224",
+  "typeOfWork": "Pre-inspection list",
+  "mediaLink": "https://app.companycam.com/timeline/raZVMr5czKKwt3gb?include_description=true",
+  "bufferPct": 20,
+  "sections": [
+    {
+      "room": "Exterior Rear",
+      "items": [
+        {
+          "text": "Install the missing downspout at the rear — material on site.",
+          "labor": 27,
+          "material": 0,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865100724",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 45 min at $35.71/hr ($250 per 7-hour day) = $27. Fit and strap the downspout that is on site. Material on site."
+        },
+        {
+          "text": "Repair the loose and missing corner trim pieces on the siding at the rear corner.",
+          "labor": null,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865099975"
+        }
+      ]
+    },
+    {
+      "room": "Exterior Side",
+      "items": [
+        {
+          "text": "Remove the security bars from the window.",
+          "labor": null,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865102044"
+        },
+        {
+          "text": "Remove the exterior light if it does not turn on.",
+          "labor": 12,
+          "material": null,
+          "optional": false,
+          "priceSource": "suggested",
+          "priceBasis": "Est. 20 min at $35.71/hr ($250 per 7-hour day) = $12. Test, then take down and cap the wires."
+        }
+      ]
+    },
+    {
+      "room": "Exterior Front",
+      "items": [
+        {
+          "text": "Remove the Christmas lights.",
+          "labor": 12,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865103665",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 20 min at $35.71/hr ($250 per 7-hour day) = $12. Lights on the front bay and on the porch post."
+        },
+        {
+          "text": "Clean up the junk outside the front of the house.",
+          "labor": 12,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865104385",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 20 min at $35.71/hr ($250 per 7-hour day) = $12. Wire shelves, hanger, paper and small trash by the porch."
+        },
+        {
+          "text": "Scrape and paint the front porch and steps — peeling paint.",
+          "labor": 90,
+          "material": 100,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865106878",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 150 min at $35.71/hr ($250 per 7-hour day) = $90. Scrape porch floor and 3 steps, then two coats. Material from your past job \"Scrape and paint the front porch steps\" ($100)."
+        },
+        {
+          "text": "Repair the gap above the front door.",
+          "labor": 18,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865109591",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 30 min at $35.71/hr ($250 per 7-hour day) = $18. Fill and trim out one small opening at the corner of the door trim."
+        }
+      ]
+    },
+    {
+      "room": "General",
+      "items": [
+        {
+          "text": "Install blinds on the first floor (7) and remove the blinds on the second floor.",
+          "labor": null,
+          "material": null,
+          "optional": false,
+          "book": "Blinds (vinyl mini)",
+          "qty": 7
+        },
+        {
+          "text": "Install 10-year sealed smoke detectors to Section 8 standards (7).",
+          "labor": 34,
+          "material": null,
+          "optional": false,
+          "book": "Smoke detector, 10-yr sealed",
+          "qty": 7,
+          "priceSource": "suggested",
+          "priceBasis": "Est. 56 min at $35.71/hr ($250 per 7-hour day) = $34. 7 at ~8 min each."
+        },
+        {
+          "text": "Install CO detectors to Section 8 standards (4).",
+          "labor": 10,
+          "material": null,
+          "optional": false,
+          "book": "CO detector",
+          "qty": 4,
+          "priceSource": "suggested",
+          "priceBasis": "Est. 16 min at $35.71/hr ($250 per 7-hour day) = $10. 4 at ~4 min each."
+        },
+        {
+          "text": "Paint the whole house (including the basement stair railing; the basement floor and walls are separate lines).",
+          "labor": null,
+          "material": null,
+          "optional": false,
+          "book": "Interior paint (whole unit)",
+          "qty": 908
+        },
+        {
+          "text": "Install new carpet throughout.",
+          "labor": 286,
+          "material": null,
+          "optional": false,
+          "book": "Carpet",
+          "qty": null,
+          "priceSource": "suggested",
+          "priceBasis": "Est. 480 min at $35.71/hr ($250 per 7-hour day) = $286. Tear out and lay carpet in both lower bedrooms, the hallway, the stairs and the upstairs bedroom. Material is blank until the carpet area is measured."
+        },
+        {
+          "text": "Basic turn cleaning throughout.",
+          "labor": null,
+          "material": null,
+          "optional": false
+        },
+        {
+          "text": "Utilities - gas-electric bills during reno (2-3 months)",
+          "labor": null,
+          "material": null,
+          "optional": false
+        }
+      ]
+    },
+    {
+      "room": "Living Room",
+      "items": [
+        {
+          "text": "Tighten the outlets and install the missing outlet covers (2).",
+          "labor": null,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865113440",
+          "book": "Outlet/switch cover plate",
+          "qty": 2
+        }
+      ]
+    },
+    {
+      "room": "Kitchen",
+      "items": [
+        {
+          "text": "Clean the stained countertop.",
+          "labor": 18,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865116418",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 30 min at $35.71/hr ($250 per 7-hour day) = $18. Scrub one stained section."
+        },
+        {
+          "text": "Install covers on the two open holes in the kitchen sink.",
+          "labor": 6,
+          "material": 10,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865116867",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 10 min at $35.71/hr ($250 per 7-hour day) = $6. 2 snap-in covers. 2 covers at about $5."
+        },
+        {
+          "text": "Paint the inside and outside of all the kitchen cabinets. Do not paint the hinges.",
+          "labor": 215,
+          "material": 75,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3849595189",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 360 min at $35.71/hr ($250 per 7-hour day) = $215. Clean, mask or remove hinges, paint boxes and about 9 doors plus drawers inside and out. Material from your past job \"Paint inside and outside of upper kitchen cabinets\" ($75)."
+        },
+        {
+          "text": "Install the missing cover plates on the wall by the window (2).",
+          "labor": 4,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865121965",
+          "book": "Outlet/switch cover plate",
+          "qty": 2,
+          "priceSource": "suggested",
+          "priceBasis": "Est. 6 min at $35.71/hr ($250 per 7-hour day) = $4. 2 plates."
+        },
+        {
+          "text": "Rehang or shave the door to the basement — it drags on the floor.",
+          "labor": 27,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865123315",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 45 min at $35.71/hr ($250 per 7-hour day) = $27. Reset hinges, plane the bottom if it still drags."
+        }
+      ]
+    },
+    {
+      "room": "Basement",
+      "items": [
+        {
+          "text": "Remove the cable wires throughout the basement.",
+          "labor": null,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865129801"
+        },
+        {
+          "text": "Caulk the structural crack in the basement wall so there's no water infiltration.",
+          "labor": 36,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865143267",
+          "book": "Caulk",
+          "qty": 2,
+          "priceSource": "suggested",
+          "priceBasis": "Est. 60 min at $35.71/hr ($250 per 7-hour day) = $36. Long horizontal crack along more than one wall."
+        },
+        {
+          "text": "Secure the laundry tub so it sits flush on the floor and does not move.",
+          "labor": null,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865138888"
+        },
+        {
+          "text": "Board up the fireplace so tenants don't use it.",
+          "labor": null,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865140739"
+        },
+        {
+          "text": "Paint the full basement floor, including the tiles.",
+          "labor": 215,
+          "material": 100,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865142653",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 360 min at $35.71/hr ($250 per 7-hour day) = $215. Sweep, scrape the chipped spots, two coats. Material from your past job \"Scrape up the chipping paint and repaint the basement floor\" ($100)."
+        },
+        {
+          "text": "Paint the basement walls in the utility area, the middle storage area by the water meter and the storage area under the stairs only — mildew.",
+          "labor": 143,
+          "material": 100,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865143138",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 240 min at $35.71/hr ($250 per 7-hour day) = $143. Three small areas: scrape, mold killing primer, paint. Material from your past job painting the wall by the laundry sink with mold killing primer ($100)."
+        }
+      ]
+    },
+    {
+      "room": "Lower Right Bedroom",
+      "items": [
+        {
+          "text": "Install a door knob on the bedroom door and make it latch and close smoothly.",
+          "labor": null,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865370186",
+          "book": "Interior door knob (passage/privacy)",
+          "qty": 1
+        },
+        {
+          "text": "Install a door knob on the closet door and make it latch and close tightly.",
+          "labor": null,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865370243",
+          "book": "Interior door knob (passage/privacy)",
+          "qty": 1
+        },
+        {
+          "text": "Remove the board and replace the broken window glass.",
+          "labor": 36,
+          "material": 125,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865370308",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 60 min at $35.71/hr ($250 per 7-hour day) = $36. Take down the board, pull the sash, refit it with new glass. Material from your past job \"Replace cracked window glass\" ($125)."
+        },
+        {
+          "text": "Replace the light fixture and install the missing bulb.",
+          "labor": 18,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865370390",
+          "book": "Light fixture (flush mount)",
+          "qty": 1,
+          "priceSource": "suggested",
+          "priceBasis": "Est. 30 min at $35.71/hr ($250 per 7-hour day) = $18. One ceiling fixture."
+        }
+      ]
+    },
+    {
+      "room": "Hallway",
+      "items": [
+        {
+          "text": "Install the missing door knob on the hallway closet and make the door latch and close smoothly.",
+          "labor": null,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865370460",
+          "book": "Interior door knob (passage/privacy)",
+          "qty": 1
+        },
+        {
+          "text": "Replace the thermostat batteries and check that the furnace turns on.",
+          "labor": 9,
+          "material": 3,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865371756",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 15 min at $35.71/hr ($250 per 7-hour day) = $9. Swap batteries, call for heat, watch it light. Batteries."
+        }
+      ]
+    },
+    {
+      "room": "Lower Left Bedroom",
+      "items": [
+        {
+          "text": "Install the missing door knob on the bedroom door.",
+          "labor": null,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865370537",
+          "book": "Interior door knob (passage/privacy)",
+          "qty": 1
+        },
+        {
+          "text": "Reinstall the access panel in the closet.",
+          "labor": 6,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865370767",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 10 min at $35.71/hr ($250 per 7-hour day) = $6. Panel is on site, screw it back on."
+        },
+        {
+          "text": "Fix the ungrounded outlet below the TV mount.",
+          "labor": 18,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865370858",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 30 min at $35.71/hr ($250 per 7-hour day) = $18. Open up, find the ground or swap the outlet."
+        },
+        {
+          "text": "Make both windows lock.",
+          "labor": 24,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865371621",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 40 min at $35.71/hr ($250 per 7-hour day) = $24. 2 windows at ~20 min: line up the sashes, reset or swap the locks."
+        },
+        {
+          "text": "Install the missing window screen.",
+          "labor": 12,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865371143",
+          "book": "Window screen (rebuild)",
+          "qty": 1,
+          "priceSource": "suggested",
+          "priceBasis": "Est. 20 min at $35.71/hr ($250 per 7-hour day) = $12. Build and fit one screen."
+        }
+      ]
+    },
+    {
+      "room": "Bathroom",
+      "items": [
+        {
+          "text": "Put the bathroom door back on the hinges and make it latch and close properly.",
+          "labor": null,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865371975"
+        },
+        {
+          "text": "Install the missing light bulbs in the vanity light (2).",
+          "labor": null,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865372079",
+          "book": "Light bulb",
+          "qty": 2
+        },
+        {
+          "text": "Replace the medicine cabinet — mirror is broken.",
+          "labor": null,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865372199"
+        },
+        {
+          "text": "Tighten the loose bathroom faucet.",
+          "labor": null,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865372305"
+        },
+        {
+          "text": "Replace the toilet — the tank lid does not fit it.",
+          "labor": 54,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865372537",
+          "book": "Toilet (with wax ring)",
+          "qty": 1,
+          "priceSource": "suggested",
+          "priceBasis": "Est. 90 min at $35.71/hr ($250 per 7-hour day) = $54. Pull the old one, new wax ring, set, connect, test."
+        },
+        {
+          "text": "Reglaze the bathtub.",
+          "labor": 0,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865372745",
+          "book": "Tub glazing",
+          "qty": 1,
+          "priceSource": "suggested",
+          "priceBasis": "Price book: tub glazing $420 flat, material only. CHECK: the video transcript reads \"replace the bathtub\"; written as reglaze because the next words are to caulk around it. Change it if a new tub was meant."
+        },
+        {
+          "text": "Caulk around the bathtub and where the bathtub meets the floor.",
+          "labor": null,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865372849"
+        },
+        {
+          "text": "Close off the laundry chute — fire hazard.",
+          "labor": 24,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865373247",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 40 min at $35.71/hr ($250 per 7-hour day) = $24. Cut a panel, screw it over the opening, caulk."
+        }
+      ]
+    },
+    {
+      "room": "Upstairs Bedroom",
+      "items": [
+        {
+          "text": "Repair the broken door to the attic space.",
+          "labor": 18,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865373388",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 30 min at $35.71/hr ($250 per 7-hour day) = $18. Refasten the loose center panel."
+        },
+        {
+          "text": "Repair the light fixture in the left closet.",
+          "labor": 18,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865373493",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 30 min at $35.71/hr ($250 per 7-hour day) = $18. Secure the fixture and close the gap around it."
+        },
+        {
+          "text": "Repair the trim between the wall and the ceiling near the left closet.",
+          "labor": 15,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865373581",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 25 min at $35.71/hr ($250 per 7-hour day) = $15. Replace or refasten one short piece."
+        }
+      ]
+    },
+    {
+      "room": "Upstairs Stairway",
+      "items": [
+        {
+          "text": "Repair the ceiling tiles.",
+          "labor": 54,
+          "material": null,
+          "optional": false,
+          "photoUrl": "https://app.companycam.com/assets/Image/3865373662",
+          "priceSource": "suggested",
+          "priceBasis": "Est. 90 min at $35.71/hr ($250 per 7-hour day) = $54. Replace or patch the cracked tiles at the top of the stairs."
+        }
+      ]
+    }
+  ],
+  "questions": []
+}
