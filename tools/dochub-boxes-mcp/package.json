@@ -1,0 +1,28 @@
+{
+  "name": "dochub-boxes-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MCP connector that puts signature, initials, date, text and checkbox boxes into a PDF before it goes to DocHub.",
+  "type": "module",
+  "bin": {
+    "dochub-boxes-mcp": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/cli.js mcp",
+    "test": "tsc && node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "typescript": "^5.9.3"
+  }
+}
