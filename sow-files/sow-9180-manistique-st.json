@@ -17,24 +17,23 @@
           "priceSource": "suggested"
         },
         {
+          "qty": 20,
+          "book": "Contractor bags",
           "text": "Clean up the backyard. Weeds and brush are 4 to 5 feet high.",
           "labor": 215,
-          "material": 16.0,
+          "material": 16,
           "optional": false,
           "photoUrl": "https://app.companycam.com/assets/Image/3865501266",
           "priceBasis": "Est. 360 min at $35.71/hr ($250 per 7-hour day) = $215. Cut the whole yard down, clear along the fence and garage, bag and haul. Material: about 20 contractor bags at $0.80 from the price book. The bag count is an estimate; no dump fee included.",
-          "priceSource": "suggested",
-          "book": "Contractor bags",
-          "qty": 20
+          "priceSource": "suggested"
         },
         {
           "text": "Repair the garage door so it opens and closes. Stuck shut, may just need to be bent back.",
-          "labor": 36,
-          "material": null,
+          "capex": true,
+          "labor": 0,
+          "material": 0,
           "optional": false,
-          "photoUrl": "https://app.companycam.com/assets/Image/3865501060",
-          "priceBasis": "Est. 60 min at $35.71/hr ($250 per 7-hour day) = $36. Free the door, bend the section and track back, test. Material left blank: parts not known until it is opened.",
-          "priceSource": "suggested"
+          "photoUrl": "https://app.companycam.com/assets/Image/3865501060"
         },
         {
           "qty": 1,
@@ -62,13 +61,11 @@
           "priceSource": "suggested"
         },
         {
-          "text": "Install 10-year sealed smoke detectors and CO detectors to meet Section 8 standards (5 smoke, 4 CO)",
+          "text": "Install 10-year sealed smoke detectors (6) and basic CO detectors to meet Section 8 standards.",
           "labor": 30,
-          "material": 240,
+          "material": 188,
           "optional": false,
-          "photoUrl": "https://app.companycam.com/assets/Image/3865501802",
-          "priceBasis": "Est. 50 min at $35.71/hr ($250 per 7-hour day) = $30. 9 detectors. Material from the price book: 5 smoke at $28 + 4 CO at $25 = $240.",
-          "priceSource": "suggested"
+          "photoUrl": "https://app.companycam.com/assets/Image/3865501802"
         }
       ]
     },
@@ -164,12 +161,10 @@
         },
         {
           "text": "Seal shut the door going to the back patio.",
-          "labor": 12,
+          "labor": 5,
           "material": 5,
           "optional": false,
-          "photoUrl": "https://app.companycam.com/assets/Image/3865507817",
-          "priceBasis": "Est. 20 min at $35.71/hr ($250 per 7-hour day) = $12. Screw shut and caulk the edges. Material $5 for screws and caulk, same as your past garage seal job.",
-          "priceSource": "suggested"
+          "photoUrl": "https://app.companycam.com/assets/Image/3865507817"
         }
       ]
     },
