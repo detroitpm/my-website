@@ -92,6 +92,14 @@
           "material": null,
           "optional": false,
           "photoUrl": null
+        },
+        {
+          "text": "Turn cleaning.",
+          "capex": false,
+          "labor": 150,
+          "material": null,
+          "optional": false,
+          "photoUrl": null
         }
       ]
     },
