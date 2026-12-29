@@ -66,6 +66,16 @@
           "material": 188,
           "optional": false,
           "photoUrl": "https://app.companycam.com/assets/Image/3865501802"
+        },
+        {
+          "text": "Utilities - gas and electric for 90 days of vacancy.",
+          "capex": false,
+          "labor": null,
+          "material": 250,
+          "optional": false,
+          "photoUrl": null,
+          "priceBasis": "Utilities - gas-electric bills during reno",
+          "priceSource": "matched"
         }
       ]
     },
