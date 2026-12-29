@@ -84,6 +84,14 @@
           "material": null,
           "optional": false,
           "photoUrl": null
+        },
+        {
+          "text": "Shampoo carpet.",
+          "capex": false,
+          "labor": 100,
+          "material": null,
+          "optional": false,
+          "photoUrl": null
         }
       ]
     },
