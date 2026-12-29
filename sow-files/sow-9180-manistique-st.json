@@ -76,6 +76,14 @@
           "photoUrl": null,
           "priceBasis": "Utilities - gas-electric bills during reno",
           "priceSource": "matched"
+        },
+        {
+          "text": "Board and unboard windows.",
+          "capex": false,
+          "labor": 150,
+          "material": null,
+          "optional": false,
+          "photoUrl": null
         }
       ]
     },
